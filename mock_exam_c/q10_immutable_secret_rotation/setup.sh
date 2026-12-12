@@ -38,7 +38,7 @@ spec:
     spec:
       containers:
       - name: client
-        image: busybox:1.36
+        image: busybox:1.37
         command: ["sh", "-c", "while true; do sleep 3600; done"]
         env:
         - name: API_TOKEN

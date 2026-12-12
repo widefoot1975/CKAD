@@ -10,7 +10,7 @@
 > settings. Both changes must be rolled out together as a single new revision.
 >
 > 1. Pause the rollout of Deployment `api`.
-> 2. While it is paused, change the image of container `web` to `nginx:1.27-alpine` and set its
+> 2. While it is paused, change the image of container `web` to `nginx:1.30-alpine` and set its
 >    resources to requests `cpu=100m,memory=64Mi` and limits `cpu=200m,memory=128Mi`. Record the
 >    change cause `switch to nginx with resources` in the annotation `kubernetes.io/change-cause`.
 > 3. Resume the rollout, wait until it has finished, and write the output of
@@ -23,7 +23,7 @@
 변경은 하나의 새 리비전으로 함께 롤아웃되어야 한다.
 
 1. Deployment `api` 의 롤아웃을 일시정지한다.
-2. 일시정지된 동안 컨테이너 `web` 의 이미지를 `nginx:1.27-alpine` 으로 바꾸고, 리소스를 requests
+2. 일시정지된 동안 컨테이너 `web` 의 이미지를 `nginx:1.30-alpine` 으로 바꾸고, 리소스를 requests
    `cpu=100m,memory=64Mi`, limits `cpu=200m,memory=128Mi` 로 설정한다. 변경 사유
    `switch to nginx with resources` 를 어노테이션 `kubernetes.io/change-cause` 에 기록한다.
 3. 롤아웃을 재개하고 끝날 때까지 기다린 뒤, `kubectl -n seine rollout history deployment api` 출력을
@@ -41,7 +41,7 @@ kubectl -n seine rollout pause deploy api
 **2) 일시정지 중에 변경 두 개 + change-cause**
 
 ```bash
-kubectl -n seine set image deploy api web=nginx:1.27-alpine
+kubectl -n seine set image deploy api web=nginx:1.30-alpine
 kubectl -n seine set resources deploy api -c web \
   --requests=cpu=100m,memory=64Mi --limits=cpu=200m,memory=128Mi
 kubectl -n seine annotate deploy api \
@@ -75,7 +75,7 @@ cat /opt/course/f06/history.txt
 ```mermaid
 flowchart LR
     R1["revision 1<br/>httpd:2.4-alpine<br/>RS api-aaa ×3"] --> P["rollout pause<br/>spec.paused=true"]
-    P --> C1["set image web=nginx:1.27-alpine"]
+    P --> C1["set image web=nginx:1.30-alpine"]
     C1 --> C2["set resources -c web"]
     C2 --> C3["annotate change-cause"]
     C3 --> U["rollout resume"]
@@ -92,7 +92,7 @@ flowchart LR
 ```bash
 kubectl -n seine get deploy api -o jsonpath='{.spec.paused}{"\n"}'     # (빈 값) — 일시정지 아님
 kubectl -n seine get deploy api -o jsonpath='{.spec.template.spec.containers[0].image} {.spec.template.spec.containers[0].resources}{"\n"}'
-# nginx:1.27-alpine {"limits":{"cpu":"200m","memory":"128Mi"},"requests":{"cpu":"100m","memory":"64Mi"}}
+# nginx:1.30-alpine {"limits":{"cpu":"200m","memory":"128Mi"},"requests":{"cpu":"100m","memory":"64Mi"}}
 kubectl -n seine rollout history deploy api --revision=2 | head -5
 cat /opt/course/f06/history.txt        # REVISION 1, 2 두 줄
 kubectl -n seine get rs                # ReplicaSet 2개: 새 것 3/3, 옛 것 0

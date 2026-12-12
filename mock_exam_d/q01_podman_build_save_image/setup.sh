@@ -15,7 +15,7 @@ rm -rf /opt/course/d01
 # 2) 빌드 컨텍스트: Dockerfile 과 index.html
 mkdir -p /opt/course/d01/app
 cat <<'EOF' > /opt/course/d01/app/Dockerfile
-FROM docker.io/library/nginx:1.27-alpine
+FROM docker.io/library/nginx:1.30-alpine
 COPY index.html /usr/share/nginx/html/index.html
 EXPOSE 80
 EOF

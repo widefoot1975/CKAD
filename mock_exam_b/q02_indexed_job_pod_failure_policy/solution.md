@@ -11,7 +11,7 @@
 > with code `3` for a corrupt shard and code `42` when its input is missing (a configuration error).
 >
 > 1. Create a Job `shard-worker` in namespace `mercury` with a single container named `worker`,
->    image `busybox:1.36`, command `sh /data/worker.sh`, and ConfigMap `shard-data` mounted at `/data`.
+>    image `busybox:1.37`, command `sh /data/worker.sh`, and ConfigMap `shard-data` mounted at `/data`.
 > 2. The Job must run 5 shards, numbered 0 to 4, so that each pod receives its shard number in
 >    `JOB_COMPLETION_INDEX`, with at most 2 pods running at the same time.
 > 3. Each shard may be retried at most once, counted per shard and not for the Job as a whole.
@@ -30,7 +30,7 @@
 `3`, 입력이 없으면(설정 오류) 종료 코드 `42` 로 끝난다.
 
 1. `mercury` 에 Job `shard-worker` 를 만든다. 컨테이너는 `worker` 라는 이름 하나이고, 이미지
-   `busybox:1.36`, 명령 `sh /data/worker.sh`, ConfigMap `shard-data` 를 `/data` 에 마운트한다.
+   `busybox:1.37`, 명령 `sh /data/worker.sh`, ConfigMap `shard-data` 를 `/data` 에 마운트한다.
 2. Job 은 0~4 번의 샤드 5개를 실행하고, 각 파드가 자기 샤드 번호를 `JOB_COMPLETION_INDEX` 로 받게 하며,
    동시에 도는 파드는 최대 2개다.
 3. 각 샤드는 최대 한 번만 재시도할 수 있고, 이 횟수는 Job 전체가 아니라 **샤드별로** 센다.
@@ -50,7 +50,7 @@ kubectl -n mercury get cm shard-data -o jsonpath='{.data.worker\.sh}'    # 종�
 **1) 뼈대 만들기 — 컨테이너 이름에 주의**
 
 ```bash
-kubectl -n mercury create job shard-worker --image=busybox:1.36 $do \
+kubectl -n mercury create job shard-worker --image=busybox:1.37 $do \
   -- sh /data/worker.sh > /tmp/b02.yaml
 ```
 
@@ -92,7 +92,7 @@ spec:
       restartPolicy: Never         # podFailurePolicy 는 Never 에서만 허용된다
       containers:
       - name: worker
-        image: busybox:1.36
+        image: busybox:1.37
         command: ["sh", "/data/worker.sh"]
         volumeMounts:
         - name: data

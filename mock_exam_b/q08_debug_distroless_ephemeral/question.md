@@ -29,14 +29,14 @@ bash cleanup.sh    # 실습 후 정리
 ```
 
 설정 직후 namespace `pluto` 에 Pod `ledger`(컨테이너 `app`, 이미지 `hashicorp/http-echo:1.0`, 셸 없음)와 Service `ledger`(80 → 8080)가 있다. 파드는 `Running` 이지만 Service 로 접속하면 연결이 거부된다.
-`ledger-copy` 파드와 `/opt/course/b08/` 의 답안 파일은 아직 없다. 디버그 이미지 `busybox:1.36` 을 받을 수 있어야 한다.
+`ledger-copy` 파드와 `/opt/course/b08/` 의 답안 파일은 아직 없다. 디버그 이미지 `busybox:1.37` 을 받을 수 있어야 한다.
 
 ## Task
 
 Pod `ledger` in namespace `pluto` is `Running`, but requests to Service `ledger` on port `80` are
 refused. Its image has no shell, so `kubectl exec ... -- sh` does not work.
 
-1. Add an ephemeral container named `dbg` with image `busybox:1.36` to Pod `ledger` that shares the
+1. Add an ephemeral container named `dbg` with image `busybox:1.37` to Pod `ledger` that shares the
    process namespace of container `app`. Using it, write the full command line of the application
    process to `/opt/course/b08/cmdline.txt` and the list of listening TCP sockets to
    `/opt/course/b08/listen.txt`.
@@ -44,7 +44,7 @@ refused. Its image has no shell, so `kubectl exec ... -- sh` does not work.
    `/http-echo -listen=:8080 -text=ledger-ok` instead of its original command. The copy must not
    receive traffic from Service `ledger`.
 3. Send a request to port `8080` of `ledger-copy`'s Pod IP from a temporary Pod using image
-   `curlimages/curl:8.10.1` and write the response to `/opt/course/b08/copy-test.txt`.
+   `curlimages/curl:8.24.0` and write the response to `/opt/course/b08/copy-test.txt`.
 4. In one line in `/opt/course/b08/cause.txt`, state why Service `ledger` could not reach the
    application.
 5. Fix Pod `ledger` so that Service `ledger` answers `ledger-ok` on port `80`. Keep the Pod name,

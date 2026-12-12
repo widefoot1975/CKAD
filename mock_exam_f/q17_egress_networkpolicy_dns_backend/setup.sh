@@ -27,7 +27,7 @@ metadata:
 spec:
   containers:
   - name: client
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "sleep 86400"]
 ---
 apiVersion: v1

@@ -38,7 +38,7 @@ spec:
     spec:
       containers:
       - name: bot
-        image: curlimages/curl:8.10.1
+        image: curlimages/curl:8.24.0
         command:
         - sh
         - -c

@@ -29,7 +29,7 @@ bash cleanup.sh    # 실습 후 정리
 ```
 
 설정 직후 `/opt/course/c01/build/` 에 `Dockerfile`(LABEL 없음)과 `default.conf`(8080 에서 응답하는 nginx 설정)가 있고, 이미지 `localhost/c01-web`, 컨테이너 `c01-web`, namespace `oak` 의 ConfigMap·Pod 는 아직 없다.
-호스트에 `podman`(또는 `docker`)이 있어야 하고, `docker.io` 에서 `nginx:1.27-alpine` 을 받을 수 있어야 한다.
+호스트에 `podman`(또는 `docker`)이 있어야 하고, `docker.io` 에서 `nginx:1.30-alpine` 을 받을 수 있어야 한다.
 
 ## Task
 
@@ -50,7 +50,7 @@ custom image, which is not in any registry the cluster can pull from.
    `/opt/course/c01/c01-web-oci.tar`.
 5. In namespace `oak`, create ConfigMap `web-conf` from the file
    `/opt/course/c01/build/default.conf` (key `default.conf`) and Pod `web` with image
-   `nginx:1.27-alpine` that mounts this ConfigMap so nginx in the Pod returns the same response on
+   `nginx:1.30-alpine` that mounts this ConfigMap so nginx in the Pod returns the same response on
    port `8080` as the local container did.
 
 ## My attempt

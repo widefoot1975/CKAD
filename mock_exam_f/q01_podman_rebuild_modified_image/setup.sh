@@ -15,7 +15,7 @@ rm -rf /opt/course/f01
 #    FROM 은 전체 경로로 적어 podman 의 short-name 확인 프롬프트를 피한다
 mkdir -p /opt/course/f01/build
 cat <<'EOF' > /opt/course/f01/build/Dockerfile
-FROM docker.io/library/busybox:1.36
+FROM docker.io/library/busybox:1.37
 ENV APP_COLOR=blue
 WORKDIR /app
 COPY greet.sh /app/greet.sh

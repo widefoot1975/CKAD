@@ -36,7 +36,7 @@ bash cleanup.sh    # 실습 후 정리
 Every worker node needs a small log agent that can read the node's `/var/log` directory.
 
 1. In namespace `sapphire`, create a DaemonSet named `log-agent` with pod label `app=log-agent`.
-   Its container `agent` uses image `busybox:1.36` and runs
+   Its container `agent` uses image `busybox:1.37` and runs
    `sh -c 'while true; do ls /host/var/log | wc -l; sleep 30; done'`.
 2. Mount the node's `/var/log` directory into the container at `/host/var/log`, read-only.
 3. The agent must run on worker nodes only (do not add any toleration). Confirm that there is

@@ -11,7 +11,7 @@
 >
 > 1. Build the current `Dockerfile` unchanged as image `b01-app:single`.
 > 2. Rewrite `/opt/course/b01/app/Dockerfile` as a multi-stage build:
->    - a build stage named `build` based on `docker.io/library/golang:1.23-alpine` that compiles a
+>    - a build stage named `build` based on `docker.io/library/golang:1.27-alpine` that compiles a
 >      statically linked binary,
 >    - a final stage based on `scratch` that contains only the binary at `/hello`,
 >    - the final image runs as UID `65532` and GID `65532`,
@@ -31,7 +31,7 @@
 
 1. 현재 `Dockerfile` 을 고치지 않고 이미지 `b01-app:single` 로 빌드한다.
 2. `/opt/course/b01/app/Dockerfile` 을 멀티 스테이지 빌드로 다시 쓴다.
-   - `docker.io/library/golang:1.23-alpine` 기반의 `build` 라는 이름의 빌드 스테이지가 **정적 링크**된 바이너리를 컴파일한다.
+   - `docker.io/library/golang:1.27-alpine` 기반의 `build` 라는 이름의 빌드 스테이지가 **정적 링크**된 바이너리를 컴파일한다.
    - 최종 스테이지는 `scratch` 기반이고 `/hello` 위치의 바이너리만 담는다.
    - 최종 이미지는 UID `65532`, GID `65532` 로 실행된다.
    - 바이너리가 이미지의 `ENTRYPOINT` 이고, 기본 인자 `-msg=from-b01` 은 `podman run` 에서 바이너리 경로를 다시 치지 않고도 바꿀 수 있는 방식으로 넣는다.
@@ -51,7 +51,7 @@
 ```bash
 cd /opt/course/b01/app
 cat Dockerfile
-# FROM docker.io/library/golang:1.23-alpine
+# FROM docker.io/library/golang:1.27-alpine
 # WORKDIR /src
 # COPY go.mod main.go ./
 # RUN go build -o /usr/local/bin/hello .
@@ -66,7 +66,7 @@ podman run --rm b01-app:single          # from-b01 uid=0 gid=0   ← root 로 �
 
 ```bash
 cat > /opt/course/b01/app/Dockerfile <<'DOCKERFILE'
-FROM docker.io/library/golang:1.23-alpine AS build
+FROM docker.io/library/golang:1.27-alpine AS build
 WORKDIR /src
 COPY go.mod main.go ./
 RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/hello .
@@ -87,7 +87,7 @@ DOCKERFILE
 
 ```mermaid
 flowchart LR
-    subgraph B["stage build (golang:1.23-alpine, 수백 MB)"]
+    subgraph B["stage build (golang:1.27-alpine, 수백 MB)"]
         S["main.go, go.mod"] --> G["go build<br/>CGO_ENABLED=0"] --> BIN["/out/hello<br/>정적 바이너리"]
     end
     subgraph F["final (scratch, 0 B 에서 시작)"]

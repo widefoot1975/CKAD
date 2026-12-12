@@ -35,7 +35,7 @@ kubectl describe pod p | tail -20                  # Events 가 맨 아래
 kubectl logs p -c c --previous --tail=50
 kubectl top pod -A --sort-by=cpu ; kubectl top pod p --containers
 kubectl api-versions | grep autoscaling ; kubectl explain hpa | head -3
-kubectl debug -it p --image=busybox:1.36 --target=app
+kubectl debug -it p --image=busybox:1.37 --target=app
 ```
 
 - `startupProbe` 가 통과하기 전에는 나머지 probe 가 멈춥니다. readiness 실패는 Service 에서 빠질 뿐 재시작하지 않고, liveness 실패만 재시작합니다.

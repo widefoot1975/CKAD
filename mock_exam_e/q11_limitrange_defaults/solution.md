@@ -11,7 +11,7 @@
 >
 > 1. Create a LimitRange named `quartz-defaults` in namespace `quartz` for type `Container` with
 >    default requests `cpu: 100m`, `memory: 64Mi` and default limits `cpu: 250m`, `memory: 128Mi`.
-> 2. Create a pod named `plain` in namespace `quartz` with image `nginx:1.27-alpine` and **no**
+> 2. Create a pod named `plain` in namespace `quartz` with image `nginx:1.30-alpine` and **no**
 >    `resources` section.
 > 3. Write the `resources` of pod `plain`'s container, as stored by the API server, in JSON to
 >    `/opt/course/e11/resources.json`.
@@ -23,7 +23,7 @@
 
 1. `quartz` 네임스페이스에 type `Container` 로 LimitRange `quartz-defaults` 를 만든다. 기본 requests 는
    `cpu: 100m`, `memory: 64Mi`, 기본 limits 는 `cpu: 250m`, `memory: 128Mi` 이다.
-2. `quartz` 네임스페이스에 이미지 `nginx:1.27-alpine` 으로, `resources` 항목이 **없는** 파드 `plain` 을
+2. `quartz` 네임스페이스에 이미지 `nginx:1.30-alpine` 으로, `resources` 항목이 **없는** 파드 `plain` 을
    만든다.
 3. API 서버에 저장된 파드 `plain` 컨테이너의 `resources` 를 JSON 으로 `/opt/course/e11/resources.json`
    에 쓴다.
@@ -65,7 +65,7 @@ kubectl -n quartz describe limitrange quartz-defaults
 **2) resources 없는 파드**
 
 ```bash
-kubectl -n quartz run plain --image=nginx:1.27-alpine
+kubectl -n quartz run plain --image=nginx:1.30-alpine
 ```
 
 **3) 저장된 값 기록**

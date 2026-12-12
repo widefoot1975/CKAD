@@ -44,7 +44,7 @@ The team also wants a stable in-cluster name for an external database.
    response body to `/opt/course/c15/port-forward.txt`.
 4. Create Service `orders-db` of type `ExternalName` in `yew` that resolves to
    `pg-primary.c15.example.net`.
-5. From a temporary Pod with image `busybox:1.36` in `yew`, query the `CNAME` record of
+5. From a temporary Pod with image `busybox:1.37` in `yew`, query the `CNAME` record of
    `orders-db.yew.svc.cluster.local` and save the output to `/opt/course/c15/dns.txt`. The
    temporary Pod must not remain afterwards.
 

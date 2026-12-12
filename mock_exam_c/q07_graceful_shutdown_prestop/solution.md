@@ -48,7 +48,7 @@ kubectl -n aspen edit deploy checkout
       terminationGracePeriodSeconds: 30        # 15 → 30 (preStop 20 + nginx 10)
       containers:
       - name: web
-        image: nginx:1.27-alpine
+        image: nginx:1.30-alpine
         ports:
         - containerPort: 80
         readinessProbe:

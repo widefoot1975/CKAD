@@ -6,7 +6,7 @@
 
 **원문**
 
-> In namespace `mars`, Deployment `web-stable` (4 replicas, image `nginx:1.27-alpine`, container
+> In namespace `mars`, Deployment `web-stable` (4 replicas, image `nginx:1.30-alpine`, container
 > `web`) serves traffic through Service `web` on port `80`. The team wants to try the new version,
 > image `httpd:2.4-alpine`, on about 20% of the traffic first.
 >
@@ -15,7 +15,7 @@
 >    stable replicas.
 > 2. Make Service `web` send traffic to both stable and canary pods, without exposing any pods other
 >    than those of the two Deployments.
-> 3. From a temporary Pod using image `curlimages/curl:8.10.1`, send 50 requests to Service `web` and
+> 3. From a temporary Pod using image `curlimages/curl:8.24.0`, send 50 requests to Service `web` and
 >    write the number of answers from each version to `/opt/course/b04/split.txt` in the form
 >    `stable=<n> canary=<n>`.
 > 4. Promote the canary: update `web-stable` so that all 4 of its pods run `httpd:2.4-alpine`, and
@@ -24,7 +24,7 @@
 
 **해석**
 
-`mars` 네임스페이스에서 Deployment `web-stable`(레플리카 4, 이미지 `nginx:1.27-alpine`, 컨테이너 `web`)이
+`mars` 네임스페이스에서 Deployment `web-stable`(레플리카 4, 이미지 `nginx:1.30-alpine`, 컨테이너 `web`)이
 Service `web` 의 포트 `80` 으로 트래픽을 받고 있다. 팀은 새 버전 이미지 `httpd:2.4-alpine` 을 먼저
 트래픽의 약 20% 에만 시험하려 한다.
 
@@ -32,7 +32,7 @@ Service `web` 의 포트 `80` 으로 트래픽을 받고 있다. 팀은 새 버�
    파드 레이블 `app=web`, `track=canary`. stable 레플리카 수는 바꾸지 않는다.
 2. Service `web` 이 stable 과 canary 파드 모두로 트래픽을 보내게 하되, 두 Deployment 의 파드 외에는
    어떤 파드도 노출하지 않는다.
-3. 이미지 `curlimages/curl:8.10.1` 의 임시 Pod 에서 Service `web` 으로 요청 50개를 보내고, 버전별 응답
+3. 이미지 `curlimages/curl:8.24.0` 의 임시 Pod 에서 Service `web` 으로 요청 50개를 보내고, 버전별 응답
    수를 `/opt/course/b04/split.txt` 에 `stable=<n> canary=<n>` 형식으로 적는다.
 4. canary 를 승격한다. `web-stable` 을 업데이트해 4개 파드 모두 `httpd:2.4-alpine` 을 실행하게 하고,
    그 롤아웃이 끝난 **뒤에** `web-canary` 를 삭제한다.
@@ -120,7 +120,7 @@ flowchart LR
 **3) 비율 측정**
 
 ```bash
-kubectl -n mars run curl --image=curlimages/curl:8.10.1 --restart=Never --rm -i --command -- \
+kubectl -n mars run curl --image=curlimages/curl:8.24.0 --restart=Never --rm -i --command -- \
   sh -c 'for i in $(seq 1 50); do curl -s -o /dev/null -w "%header{server}\n" http://web; done' \
   > /tmp/b04.out
 grep -c '^nginx' /tmp/b04.out      # 예: 41

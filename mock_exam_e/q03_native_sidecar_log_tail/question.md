@@ -37,7 +37,7 @@ The application in `/opt/course/e03/web-app.yaml` writes its log only to a file,
 `kubectl logs` shows nothing useful. Add a log-shipping sidecar using the native sidecar feature.
 
 1. Edit `/opt/course/e03/web-app.yaml`: add a sidecar container named `log-tailer` (image
-   `busybox:1.36`) that runs `tail -F /var/log/app/app.log`. Define it as a native sidecar, i.e. as
+   `busybox:1.37`) that runs `tail -F /var/log/app/app.log`. Define it as a native sidecar, i.e. as
    an init container that keeps running for the whole life of the pod.
 2. Mount the existing `logs` volume into `log-tailer` at `/var/log/app`.
 3. Create the pod `web-app` in namespace `emerald` from the file and confirm that both containers

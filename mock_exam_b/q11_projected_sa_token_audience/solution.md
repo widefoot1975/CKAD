@@ -12,7 +12,7 @@
 >
 > 1. Create ServiceAccount `reporter` in namespace `ganymede` that does not automatically mount API
 >    credentials into Pods.
-> 2. Create Pod `reporter` in `ganymede` with image `busybox:1.36`, command `sleep 3600`, using
+> 2. Create Pod `reporter` in `ganymede` with image `busybox:1.37`, command `sleep 3600`, using
 >    ServiceAccount `reporter`. Mount a projected ServiceAccount token with audience
 >    `vault.b11.example` and a lifetime of `3600` seconds as file `token` in a read-only volume at
 >    `/var/run/secrets/vault`. Nothing may be mounted at
@@ -28,7 +28,7 @@
 한다. Kubernetes API 용 토큰은 받으면 안 된다.
 
 1. `ganymede` 네임스페이스에 Pod 에 API 자격 증명을 자동으로 마운트하지 않는 ServiceAccount `reporter` 를 만든다.
-2. `ganymede` 에 이미지 `busybox:1.36`, 명령 `sleep 3600`, ServiceAccount `reporter` 를 쓰는 Pod `reporter` 를
+2. `ganymede` 에 이미지 `busybox:1.37`, 명령 `sleep 3600`, ServiceAccount `reporter` 를 쓰는 Pod `reporter` 를
    만든다. audience `vault.b11.example`, 수명 `3600` 초인 projected ServiceAccount 토큰을 `/var/run/secrets/vault`
    의 읽기 전용 볼륨에 `token` 파일로 마운트한다. `/var/run/secrets/kubernetes.io/serviceaccount` 에는 아무것도
    마운트되면 안 된다.
@@ -63,7 +63,7 @@ spec:
   serviceAccountName: reporter
   containers:
   - name: reporter
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sleep", "3600"]
     volumeMounts:
     - name: vault-token

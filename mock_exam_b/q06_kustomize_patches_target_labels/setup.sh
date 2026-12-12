@@ -44,7 +44,7 @@ spec:
     spec:
       containers:
       - name: web
-        image: nginx:1.27-alpine
+        image: nginx:1.30-alpine
         ports:
         - containerPort: 80
 YAML
@@ -69,7 +69,7 @@ spec:
     spec:
       initContainers:
       - name: log-agent
-        image: busybox:1.36
+        image: busybox:1.37
         restartPolicy: Always
         command: ["sh", "-c", "while true; do echo shipping logs; sleep 30; done"]
       containers:
@@ -100,7 +100,7 @@ spec:
     spec:
       containers:
       - name: batch
-        image: busybox:1.36
+        image: busybox:1.37
         command: ["sh", "-c", "while true; do sleep 3600; done"]
 YAML
 

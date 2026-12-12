@@ -27,20 +27,20 @@ spec:
     emptyDir: {}
   initContainers:
   - name: log-tailer
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "touch /var/log/app/app.log; tail -n +1 -F /var/log/app/app.log"]
     volumeMounts:
     - name: logs
       mountPath: /logs
   - name: prepare
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "echo mode=production > /work/app.conf; echo prepared"]
     volumeMounts:
     - name: config
       mountPath: /config
   containers:
   - name: app
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "while true; do echo \"$(date +%T) $(cat /etc/app/app.conf)\" >> /var/log/app/app.log; sleep 5; done"]
     volumeMounts:
     - name: config

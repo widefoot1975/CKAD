@@ -43,7 +43,7 @@ run that cannot start on time must be skipped instead of being started late.
    - only the last `2` successful Jobs and the last `1` failed Job are kept.
 3. Each Job created by the CronJob must be terminated when it runs longer than `60` seconds and
    must not be retried after a failure. Its Pod uses `restartPolicy: Never` and has one container
-   named `report` with image `busybox:1.36` that runs:
+   named `report` with image `busybox:1.37` that runs:
    `sh -c 'echo "report for $(date +%F)"; echo "rows=42"'`
 4. Without waiting for the schedule, create a Job named `nightly-report-manual` in namespace
    `alpha` from this CronJob. Wait until it has completed and write its log output to

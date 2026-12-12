@@ -30,7 +30,7 @@
 ## 꼭 잡을 것
 
 ```bash
-kubectl set image deploy/web nginx=nginx:1.27      # 컨테이너이름=이미지
+kubectl set image deploy/web nginx=nginx:1.30      # 컨테이너이름=이미지
 kubectl rollout status deploy web
 kubectl rollout history deploy web --revision=3
 kubectl rollout undo deploy web --to-revision=2

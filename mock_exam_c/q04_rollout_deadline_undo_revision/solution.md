@@ -11,14 +11,14 @@
 >
 > 1. Configure `shop` so that a new Pod only counts as available after it has been ready for `10`
 >    seconds, and a rollout that makes no progress for `30` seconds is reported as failed.
-> 2. Update container `web` to image `nginx:1.27-alpine-c04` (this tag does not exist) and record the
+> 2. Update container `web` to image `nginx:1.30-alpine-c04` (this tag does not exist) and record the
 >    change-cause `release c04`.
 > 3. Wait until the Deployment reports the rollout as failed. Write the `reason` of its `Progressing`
 >    condition to `/opt/course/c04/condition.txt` and the revision number of this failed rollout to
 >    `/opt/course/c04/failed-revision.txt`.
-> 4. Roll back to the revision that runs `nginx:1.27-alpine` (this is not simply the previous
->    revision) and set the change-cause to `rollback to nginx 1.27`. All `3` replicas must be
->    available with image `nginx:1.27-alpine`.
+> 4. Roll back to the revision that runs `nginx:1.30-alpine` (this is not simply the previous
+>    revision) and set the change-cause to `rollback to nginx 1.30`. All `3` replicas must be
+>    available with image `nginx:1.30-alpine`.
 > 5. Save the output of `kubectl rollout history` for `shop` to `/opt/course/c04/history.txt`.
 
 **해석**
@@ -28,13 +28,13 @@ namespace `birch` 의 Deployment `shop` 에는 리비전이 두 개 있다. 새 
 
 1. 새 파드가 `10` 초 동안 Ready 를 유지해야 available 로 세어지고, `30` 초 동안 진전이 없는 롤아웃은 실패로
    보고되도록 `shop` 을 설정한다.
-2. 컨테이너 `web` 의 이미지를 `nginx:1.27-alpine-c04`(존재하지 않는 태그)로 바꾸고 change-cause 를
+2. 컨테이너 `web` 의 이미지를 `nginx:1.30-alpine-c04`(존재하지 않는 태그)로 바꾸고 change-cause 를
    `release c04` 로 기록한다.
 3. Deployment 가 롤아웃 실패를 보고할 때까지 기다린다. `Progressing` 조건의 `reason` 을
    `/opt/course/c04/condition.txt` 에, 이 실패한 롤아웃의 리비전 번호를 `/opt/course/c04/failed-revision.txt` 에
    쓴다.
-4. `nginx:1.27-alpine` 을 실행하는 리비전으로 롤백한다(단순히 직전 리비전이 아니다). change-cause 를
-   `rollback to nginx 1.27` 로 설정한다. 레플리카 `3` 개가 모두 `nginx:1.27-alpine` 으로 available 이어야 한다.
+4. `nginx:1.30-alpine` 을 실행하는 리비전으로 롤백한다(단순히 직전 리비전이 아니다). change-cause 를
+   `rollback to nginx 1.30` 로 설정한다. 레플리카 `3` 개가 모두 `nginx:1.30-alpine` 으로 available 이어야 한다.
 5. `shop` 의 `kubectl rollout history` 출력을 `/opt/course/c04/history.txt` 에 저장한다.
 
 ## 모범 풀이
@@ -53,7 +53,7 @@ kubectl -n birch rollout history deploy shop      # 여전히 리비전 1, 2 뿐
 **2) 깨진 이미지 배포 + change-cause**
 
 ```bash
-kubectl -n birch set image deploy/shop web=nginx:1.27-alpine-c04
+kubectl -n birch set image deploy/shop web=nginx:1.30-alpine-c04
 kubectl -n birch annotate deploy shop kubernetes.io/change-cause="release c04" --overwrite
 ```
 
@@ -87,19 +87,19 @@ replicas 3 에서 기본값 maxSurge 25% 는 올림으로 1, maxUnavailable 25% 
 ```bash
 kubectl -n birch rollout history deploy shop
 # REVISION  CHANGE-CAUSE
-# 1         initial release nginx 1.27
+# 1         initial release nginx 1.30
 # 2         switch to httpd 2.4
 # 3         release c04
-kubectl -n birch rollout history deploy shop --revision=1 | grep Image     # nginx:1.27-alpine 확인
+kubectl -n birch rollout history deploy shop --revision=1 | grep Image     # nginx:1.30-alpine 확인
 
 kubectl -n birch rollout undo deploy shop --to-revision=1
-kubectl -n birch annotate deploy shop kubernetes.io/change-cause="rollback to nginx 1.27" --overwrite
+kubectl -n birch annotate deploy shop kubernetes.io/change-cause="rollback to nginx 1.30" --overwrite
 kubectl -n birch rollout status deploy shop
 ```
 
 `rollout undo` 만 치면 "직전 리비전" = 2(httpd) 로 갑니다. 이미지 조건을 맞추려면 `--to-revision=1` 이어야 합니다.
 롤백은 리비전 1 의 템플릿을 **새 리비전 4** 로 다시 쓰는 것이라, 리비전 1 은 히스토리에서 사라지고 4 가 됩니다.
-또 `rollout undo` 는 리비전 1 ReplicaSet 의 change-cause("initial release nginx 1.27")까지 Deployment 에 되돌려
+또 `rollout undo` 는 리비전 1 ReplicaSet 의 change-cause("initial release nginx 1.30")까지 Deployment 에 되돌려
 놓으므로, 요구한 문구로 **롤백 뒤에** 다시 annotate 해야 합니다. `minReadySeconds: 10` 이 걸려 있어 파드마다
 10초씩 더 기다리므로 롤아웃이 평소보다 느립니다.
 
@@ -110,18 +110,18 @@ kubectl -n birch rollout history deploy shop | tee /opt/course/c04/history.txt
 # REVISION  CHANGE-CAUSE
 # 2         switch to httpd 2.4
 # 3         release c04
-# 4         rollback to nginx 1.27
+# 4         rollback to nginx 1.30
 ```
 
 ### 그림 — 리비전 흐름
 
 ```mermaid
 flowchart LR
-    R1["rev 1<br/>nginx:1.27-alpine"] --> R2["rev 2<br/>httpd:2.4-alpine"]
+    R1["rev 1<br/>nginx:1.30-alpine"] --> R2["rev 2<br/>httpd:2.4-alpine"]
     R2 -->|"patch minReadySeconds /<br/>progressDeadlineSeconds<br/>(리비전 안 생김)"| R2
-    R2 -->|"set image ...-c04"| R3["rev 3<br/>nginx:1.27-alpine-c04<br/>ImagePullBackOff<br/>30초 → ProgressDeadlineExceeded"]
+    R2 -->|"set image ...-c04"| R3["rev 3<br/>nginx:1.30-alpine-c04<br/>ImagePullBackOff<br/>30초 → ProgressDeadlineExceeded"]
     R3 -->|"rollout undo<br/>(--to-revision 없음)"| X["rev 2 템플릿 → httpd ✗"]
-    R3 -->|"rollout undo --to-revision=1"| R4["rev 4<br/>nginx:1.27-alpine ✓<br/>rev 1 은 히스토리에서 사라짐"]
+    R3 -->|"rollout undo --to-revision=1"| R4["rev 4<br/>nginx:1.30-alpine ✓<br/>rev 1 은 히스토리에서 사라짐"]
 ```
 
 1. 리비전은 **파드 템플릿**이 바뀔 때만 생깁니다. 1단계의 patch 는 템플릿 밖이라 리비전을 만들지 않습니다.
@@ -134,11 +134,11 @@ flowchart LR
 cat /opt/course/c04/condition.txt          # ProgressDeadlineExceeded
 cat /opt/course/c04/failed-revision.txt    # 3
 kubectl -n birch get deploy shop -o jsonpath='{.spec.minReadySeconds} {.spec.progressDeadlineSeconds} {.spec.template.spec.containers[0].image}{"\n"}'
-# 10 30 nginx:1.27-alpine
+# 10 30 nginx:1.30-alpine
 kubectl -n birch get deploy shop           # READY 3/3, AVAILABLE 3
 kubectl -n birch get deploy shop -o jsonpath='{.status.conditions[?(@.type=="Progressing")].reason}{"\n"}'
 # NewReplicaSetAvailable
-cat /opt/course/c04/history.txt            # 2, 3, 4 (4 = rollback to nginx 1.27)
+cat /opt/course/c04/history.txt            # 2, 3, 4 (4 = rollback to nginx 1.30)
 ```
 
 ## 오답 원인 / 배운 점

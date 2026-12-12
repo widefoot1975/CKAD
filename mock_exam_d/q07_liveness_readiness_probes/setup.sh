@@ -28,7 +28,7 @@ spec:
     spec:
       containers:
       - name: app
-        image: nginx:1.27-alpine
+        image: nginx:1.30-alpine
         ports:
         - containerPort: 80
 YAML

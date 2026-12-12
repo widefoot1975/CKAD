@@ -36,7 +36,7 @@ func main() {
 GO
 
 cat > /opt/course/b01/app/Dockerfile <<'DOCKERFILE'
-FROM docker.io/library/golang:1.23-alpine
+FROM docker.io/library/golang:1.27-alpine
 WORKDIR /src
 COPY go.mod main.go ./
 RUN go build -o /usr/local/bin/hello .

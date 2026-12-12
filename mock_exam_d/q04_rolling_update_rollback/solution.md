@@ -15,7 +15,7 @@
 > 3. Write the output of `kubectl rollout history` for `heron-api` to
 >    `/opt/course/d04/history.txt`. It must list two revisions.
 > 4. The new image turned out to be wrong. Roll `heron-api` back to the previous revision and make
->    sure all 4 Pods run `nginx:1.27-alpine` again.
+>    sure all 4 Pods run `nginx:1.30-alpine` again.
 
 **해석**
 
@@ -28,7 +28,7 @@
 3. `heron-api` 의 `kubectl rollout history` 출력을 `/opt/course/d04/history.txt` 에 적는다. 리비전 두 개가
    보여야 한다.
 4. 새 이미지가 잘못된 것으로 밝혀졌다. `heron-api` 를 이전 리비전으로 되돌리고 4개 파드가 모두 다시
-   `nginx:1.27-alpine` 으로 도는지 확인한다.
+   `nginx:1.30-alpine` 으로 도는지 확인한다.
 
 ## 모범 풀이
 
@@ -80,8 +80,8 @@ kubectl -n heron rollout status deploy/heron-api
 
 ```mermaid
 flowchart LR
-    R1["리비전 1<br/>ReplicaSet A · nginx:1.27-alpine<br/>파드 4"] -->|"set image api=httpd:2.4-alpine<br/>maxSurge 1 · maxUnavailable 0"| R2["리비전 2<br/>ReplicaSet B · httpd:2.4-alpine<br/>파드 4"]
-    R2 -->|"rollout undo"| R3["리비전 3<br/>(ReplicaSet A 를 다시 4 로)<br/>nginx:1.27-alpine"]
+    R1["리비전 1<br/>ReplicaSet A · nginx:1.30-alpine<br/>파드 4"] -->|"set image api=httpd:2.4-alpine<br/>maxSurge 1 · maxUnavailable 0"| R2["리비전 2<br/>ReplicaSet B · httpd:2.4-alpine<br/>파드 4"]
+    R2 -->|"rollout undo"| R3["리비전 3<br/>(ReplicaSet A 를 다시 4 로)<br/>nginx:1.30-alpine"]
     P["patch strategy"] -.->|"템플릿 변경 아님<br/>리비전 안 생김"| R1
 ```
 
@@ -95,10 +95,10 @@ flowchart LR
 cat /opt/course/d04/history.txt                     # REVISION 1, 2
 kubectl -n heron get deploy heron-api \
   -o jsonpath='{.spec.strategy.rollingUpdate.maxSurge} {.spec.strategy.rollingUpdate.maxUnavailable} {.spec.template.spec.containers[0].image}{"\n"}'
-# 1 0 nginx:1.27-alpine
+# 1 0 nginx:1.30-alpine
 kubectl -n heron get deploy heron-api               # READY 4/4
 kubectl -n heron get pods -o jsonpath='{range .items[*]}{.spec.containers[0].image}{"\n"}{end}' | sort | uniq -c
-#   4 nginx:1.27-alpine
+#   4 nginx:1.30-alpine
 kubectl -n heron rollout history deploy/heron-api   # 2, 3 (undo 로 1 이 3 이 됨)
 kubectl -n heron get rs                             # nginx RS 4/4, httpd RS 0/0
 ```

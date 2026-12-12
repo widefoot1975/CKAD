@@ -17,7 +17,7 @@
 >    - only the last `2` successful Jobs and the last `1` failed Job are kept.
 > 3. Each Job created by the CronJob must be terminated when it runs longer than `60` seconds and
 >    must not be retried after a failure. Its Pod uses `restartPolicy: Never` and has one container
->    named `report` with image `busybox:1.36` that runs:
+>    named `report` with image `busybox:1.37` that runs:
 >    `sh -c 'echo "report for $(date +%F)"; echo "rows=42"'`
 > 4. Without waiting for the schedule, create a Job named `nightly-report-manual` in namespace
 >    `alpha` from this CronJob. Wait until it has completed and write its log output to
@@ -34,7 +34,7 @@
    - 예정 시각으로부터 `120` 초 안에 시작하지 못한 실행은 건너뛴다.
    - 성공한 Job 은 최근 `2` 개, 실패한 Job 은 최근 `1` 개만 남긴다.
 3. CronJob 이 만드는 각 Job 은 `60` 초보다 오래 돌면 종료되어야 하고, 실패 후 재시도하면 안 된다. 그 Pod 는
-   `restartPolicy: Never` 이고, 이미지 `busybox:1.36` 인 컨테이너 `report` 하나가 다음을 실행한다:
+   `restartPolicy: Never` 이고, 이미지 `busybox:1.37` 인 컨테이너 `report` 하나가 다음을 실행한다:
    `sh -c 'echo "report for $(date +%F)"; echo "rows=42"'`
 4. 스케줄을 기다리지 않고 이 CronJob 으로부터 `alpha` 에 Job `nightly-report-manual` 을 만든다. 완료될 때까지
    기다린 뒤 그 로그 출력을 `/opt/course/a02/manual.log` 에 쓴다.
@@ -45,7 +45,7 @@
 
 ```bash
 alias k=kubectl; export do="--dry-run=client -o yaml"
-k -n alpha create cronjob nightly-report --image=busybox:1.36 --schedule='30 2 * * *' $do \
+k -n alpha create cronjob nightly-report --image=busybox:1.37 --schedule='30 2 * * *' $do \
   -- sh -c 'echo "report for $(date +%F)"; echo "rows=42"' > /tmp/a02.yaml
 ```
 
@@ -77,7 +77,7 @@ spec:
           restartPolicy: Never
           containers:
           - name: report              # 뼈대의 nightly-report 에서 바꾼다
-            image: busybox:1.36
+            image: busybox:1.37
             command:
             - sh
             - -c

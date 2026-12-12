@@ -36,7 +36,7 @@ The `pelican` application expects its database settings as environment variables
 
 1. Create a generic Secret named `pelican-db` in namespace `pelican` with the keys
    `DB_USER=pelican`, `DB_PASSWORD=p3lican-s3cret` and `DB_HOST=db.pelican.svc`.
-2. Create a Pod named `pelican-app` in namespace `pelican` (image `busybox:1.36`, command
+2. Create a Pod named `pelican-app` in namespace `pelican` (image `busybox:1.37`, command
    `sleep 3600`) that receives all keys of the Secret as environment variables using `envFrom`.
 3. Write the value of `DB_HOST` as seen inside the running container to
    `/opt/course/d11/db-host.txt`.

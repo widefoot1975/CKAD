@@ -13,7 +13,7 @@
 >    to the Pods of Deployment `catalog`. Do not modify the Deployment or its Pods.
 > 2. Write the IP addresses listed in the EndpointSlice of Service `catalog`, one per line, to
 >    `/opt/course/f15/endpoints.txt`.
-> 3. From a temporary Pod using image `curlimages/curl:8.10.1`, request `http://catalog.oder` and
+> 3. From a temporary Pod using image `curlimages/curl:8.24.0`, request `http://catalog.oder` and
 >    write the response body to `/opt/course/f15/response.txt`.
 
 **해석**
@@ -24,7 +24,7 @@
 1. Service `catalog` 에 endpoint 가 없는 이유를 찾아, Deployment `catalog` 의 Pod 로 트래픽을 보내도록
    **Service** 를 고친다. Deployment 와 그 Pod 는 바꾸지 않는다.
 2. Service `catalog` 의 EndpointSlice 에 있는 IP 주소를 한 줄에 하나씩 `/opt/course/f15/endpoints.txt` 에 적는다.
-3. 이미지 `curlimages/curl:8.10.1` 로 임시 Pod 를 띄워 `http://catalog.oder` 를 요청하고, 응답 본문을
+3. 이미지 `curlimages/curl:8.24.0` 로 임시 Pod 를 띄워 `http://catalog.oder` 를 요청하고, 응답 본문을
    `/opt/course/f15/response.txt` 에 적는다.
 
 ## 모범 풀이
@@ -68,7 +68,7 @@ kubectl -n oder get pods -l app=catalog -o wide       # Pod IP 와 같은지 대
 **3) 클러스터 안에서 호출**
 
 ```bash
-kubectl -n oder run tmp --rm -i --restart=Never --image=curlimages/curl:8.10.1 -- \
+kubectl -n oder run tmp --rm -i --restart=Never --image=curlimages/curl:8.24.0 -- \
   curl -s http://catalog.oder | grep -v 'deleted' > /opt/course/f15/response.txt
 cat /opt/course/f15/response.txt
 # catalog

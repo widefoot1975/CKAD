@@ -8,7 +8,7 @@ kubectl delete ns birch --ignore-not-found --wait=true
 rm -rf /opt/course/c04
 mkdir -p /opt/course/c04
 
-# 1) 리비전 1: nginx:1.27-alpine
+# 1) 리비전 1: nginx:1.30-alpine
 kubectl create ns birch
 cat <<'YAML' | kubectl apply -f -
 apiVersion: apps/v1
@@ -17,7 +17,7 @@ metadata:
   name: shop
   namespace: birch
   annotations:
-    kubernetes.io/change-cause: "initial release nginx 1.27"
+    kubernetes.io/change-cause: "initial release nginx 1.30"
 spec:
   replicas: 3
   selector:
@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
       - name: web
-        image: nginx:1.27-alpine
+        image: nginx:1.30-alpine
         ports:
         - containerPort: 80
 YAML

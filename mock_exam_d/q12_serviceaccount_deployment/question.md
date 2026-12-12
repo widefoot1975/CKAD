@@ -28,7 +28,7 @@ bash setup.sh      # 환경 만들기
 bash cleanup.sh    # 실습 후 정리
 ```
 
-설정 직후 namespace `crane` 에 Deployment `crane-api`(replicas 2, 이미지 `nginx:1.27-alpine`)가 ServiceAccount `default` 로 Ready 상태다. ServiceAccount `crane-sa` 는 없고 `/opt/course/d12/` 는 비어 있다.
+설정 직후 namespace `crane` 에 Deployment `crane-api`(replicas 2, 이미지 `nginx:1.30-alpine`)가 ServiceAccount `default` 로 Ready 상태다. ServiceAccount `crane-sa` 는 없고 `/opt/course/d12/` 는 비어 있다.
 
 ## Task
 

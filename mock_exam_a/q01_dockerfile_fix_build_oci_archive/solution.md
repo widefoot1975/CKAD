@@ -51,7 +51,7 @@
 cd /opt/course/a01/build
 cat Dockerfile
 # ARG APP_VERSION=dev
-# FROM python:3.12-alpine
+# FROM python:3.14-alpine
 # ENV APP_VERSION=${APP_VERSION}
 # WORKDIR /app
 # COPY app.py /app/app.py
@@ -62,7 +62,7 @@ ls -R .            # ./Dockerfile, ./src/app.py  ← app.py 는 src/ 안에 있�
 고친 결과:
 
 ```dockerfile
-FROM python:3.12-alpine
+FROM python:3.14-alpine
 ARG APP_VERSION=dev
 ENV APP_VERSION=${APP_VERSION}
 WORKDIR /app

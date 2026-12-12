@@ -46,7 +46,7 @@ spec:
     emptyDir: {}
   containers:
   - name: app
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "while true; do date >> /tmp/heartbeat.log; sleep 10; done"]
     securityContext:                # 컨테이너 수준 (SecurityContext)
       readOnlyRootFilesystem: true

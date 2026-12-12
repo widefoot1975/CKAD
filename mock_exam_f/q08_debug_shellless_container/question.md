@@ -37,7 +37,7 @@ Pod `ledger` in namespace `yukon` runs container `app` from an image that contai
 tools, so `kubectl exec` cannot be used to look inside it. At start-up the Pod places a build
 identifier in the file `/var/run/app/build-id` of container `app`.
 
-1. Attach an ephemeral debug container that uses image `busybox:1.36` to Pod `ledger` and targets
+1. Attach an ephemeral debug container that uses image `busybox:1.37` to Pod `ledger` and targets
    container `app`, so that it shares the process namespace of `app`. Do not restart, recreate or
    modify the Pod in any other way.
 2. From the debug container, read the file `/var/run/app/build-id` as container `app` sees it and

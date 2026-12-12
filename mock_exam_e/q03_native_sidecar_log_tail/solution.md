@@ -10,7 +10,7 @@
 > `kubectl logs` shows nothing useful. Add a log-shipping sidecar using the native sidecar feature.
 >
 > 1. Edit `/opt/course/e03/web-app.yaml`: add a sidecar container named `log-tailer` (image
->    `busybox:1.36`) that runs `tail -F /var/log/app/app.log`. Define it as a native sidecar, i.e. as
+>    `busybox:1.37`) that runs `tail -F /var/log/app/app.log`. Define it as a native sidecar, i.e. as
 >    an init container that keeps running for the whole life of the pod.
 > 2. Mount the existing `logs` volume into `log-tailer` at `/var/log/app`.
 > 3. Create the pod `web-app` in namespace `emerald` from the file and confirm that both containers
@@ -23,7 +23,7 @@
 내용이 보이지 않는다. 네이티브 사이드카 기능으로 로그 전달용 사이드카를 추가한다.
 
 1. `/opt/course/e03/web-app.yaml` 을 고쳐 `tail -F /var/log/app/app.log` 를 실행하는 사이드카
-   컨테이너 `log-tailer`(이미지 `busybox:1.36`)를 넣는다. 네이티브 사이드카, 즉 파드가 살아 있는
+   컨테이너 `log-tailer`(이미지 `busybox:1.37`)를 넣는다. 네이티브 사이드카, 즉 파드가 살아 있는
    동안 계속 실행되는 init 컨테이너로 정의한다.
 2. 기존 볼륨 `logs` 를 `log-tailer` 의 `/var/log/app` 에 마운트한다.
 3. 이 파일로 `emerald` 네임스페이스에 파드 `web-app` 을 만들고 두 컨테이너가 모두 ready 인지
@@ -46,7 +46,7 @@ metadata:
 spec:
   initContainers:                 # 추가한 부분
   - name: log-tailer
-    image: busybox:1.36
+    image: busybox:1.37
     restartPolicy: Always         # 이 한 줄이 "네이티브 사이드카" 표시
     command: ["sh", "-c", "tail -F /var/log/app/app.log"]
     volumeMounts:
@@ -54,7 +54,7 @@ spec:
       mountPath: /var/log/app
   containers:                     # 기존 그대로
   - name: app
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "i=0; while true; do echo \"$(date) request $i\" >> /var/log/app/app.log; i=$((i+1)); sleep 2; done"]
     volumeMounts:
     - name: logs

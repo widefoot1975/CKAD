@@ -28,12 +28,12 @@ bash setup.sh      # 환경 만들기
 bash cleanup.sh    # 실습 후 정리
 ```
 
-설정 직후 namespace `mars` 에 Deployment `web-stable`(4개, `nginx:1.27-alpine`)과 Service `web`(80)이 있고, 모든 요청이 stable 파드로 간다. `web-canary` 와 `/opt/course/b04/` 의 답안 파일은 아직 없다.
+설정 직후 namespace `mars` 에 Deployment `web-stable`(4개, `nginx:1.30-alpine`)과 Service `web`(80)이 있고, 모든 요청이 stable 파드로 간다. `web-canary` 와 `/opt/course/b04/` 의 답안 파일은 아직 없다.
 응답이 어느 버전인지는 HTTP 응답 헤더 `Server` 로 구분된다(`nginx/...` = stable, `Apache/...` = canary).
 
 ## Task
 
-In namespace `mars`, Deployment `web-stable` (4 replicas, image `nginx:1.27-alpine`, container
+In namespace `mars`, Deployment `web-stable` (4 replicas, image `nginx:1.30-alpine`, container
 `web`) serves traffic through Service `web` on port `80`. The team wants to try the new version,
 image `httpd:2.4-alpine`, on about 20% of the traffic first.
 
@@ -42,7 +42,7 @@ image `httpd:2.4-alpine`, on about 20% of the traffic first.
    stable replicas.
 2. Make Service `web` send traffic to both stable and canary pods, without exposing any pods other
    than those of the two Deployments.
-3. From a temporary Pod using image `curlimages/curl:8.10.1`, send 50 requests to Service `web` and
+3. From a temporary Pod using image `curlimages/curl:8.24.0`, send 50 requests to Service `web` and
    write the number of answers from each version to `/opt/course/b04/split.txt` in the form
    `stable=<n> canary=<n>`.
 4. Promote the canary: update `web-stable` so that all 4 of its pods run `httpd:2.4-alpine`, and

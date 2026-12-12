@@ -64,7 +64,7 @@ metadata:
 spec:
   containers:
   - name: curl
-    image: curlimages/curl:8.10.1
+    image: curlimages/curl:8.24.0
     command: ["sleep", "86400"]
 YAML
 

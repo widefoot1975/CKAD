@@ -9,7 +9,7 @@
 > Every worker node needs a small log agent that can read the node's `/var/log` directory.
 >
 > 1. In namespace `sapphire`, create a DaemonSet named `log-agent` with pod label `app=log-agent`.
->    Its container `agent` uses image `busybox:1.36` and runs
+>    Its container `agent` uses image `busybox:1.37` and runs
 >    `sh -c 'while true; do ls /host/var/log | wc -l; sleep 30; done'`.
 > 2. Mount the node's `/var/log` directory into the container at `/host/var/log`, read-only.
 > 3. The agent must run on worker nodes only (do not add any toleration). Confirm that there is
@@ -21,7 +21,7 @@
 모든 worker 노드에 노드의 `/var/log` 디렉터리를 읽을 수 있는 작은 로그 에이전트가 필요하다.
 
 1. `sapphire` 네임스페이스에 파드 라벨이 `app=log-agent` 인 DaemonSet `log-agent` 를 만든다.
-   컨테이너 `agent` 는 이미지 `busybox:1.36` 을 쓰고
+   컨테이너 `agent` 는 이미지 `busybox:1.37` 을 쓰고
    `sh -c 'while true; do ls /host/var/log | wc -l; sleep 30; done'` 를 실행한다.
 2. 노드의 `/var/log` 디렉터리를 컨테이너의 `/host/var/log` 에 읽기 전용으로 마운트한다.
 3. 에이전트는 worker 노드에서만 돈다(toleration 을 추가하지 않는다). worker 노드마다 `log-agent`
@@ -37,7 +37,7 @@ DaemonSet 에 없는 필드(`replicas`, `strategy`, `status`)를 지웁니다.
 
 ```bash
 export do="--dry-run=client -o yaml"
-kubectl -n sapphire create deploy log-agent --image=busybox:1.36 $do \
+kubectl -n sapphire create deploy log-agent --image=busybox:1.37 $do \
   -- sh -c 'while true; do ls /host/var/log | wc -l; sleep 30; done' > /tmp/e02.yaml
 vi /tmp/e02.yaml
 ```
@@ -63,7 +63,7 @@ spec:                            # replicas, strategy 삭제
     spec:
       containers:
       - name: agent              # create deploy 가 붙인 이름 busybox 를 agent 로
-        image: busybox:1.36
+        image: busybox:1.37
         command: ["sh", "-c", "while true; do ls /host/var/log | wc -l; sleep 30; done"]
         volumeMounts:
         - name: varlog

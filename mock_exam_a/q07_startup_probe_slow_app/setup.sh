@@ -31,7 +31,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
       - name: ledger
-        image: python:3.12-alpine
+        image: python:3.14-alpine
         command:
         - sh
         - -c

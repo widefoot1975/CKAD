@@ -42,7 +42,7 @@ PY
 # 3) 고장 난 Dockerfile: ARG 위치, COPY 경로, EXPOSE 없음, root 로 실행
 cat > /opt/course/a01/build/Dockerfile <<'DOCKERFILE'
 ARG APP_VERSION=dev
-FROM python:3.12-alpine
+FROM python:3.14-alpine
 ENV APP_VERSION=${APP_VERSION}
 WORKDIR /app
 COPY app.py /app/app.py

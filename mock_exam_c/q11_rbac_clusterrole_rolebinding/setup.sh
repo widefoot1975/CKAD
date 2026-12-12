@@ -42,7 +42,7 @@ spec:
   serviceAccountName: config-sync
   containers:
   - name: agent
-    image: curlimages/curl:8.10.1
+    image: curlimages/curl:8.24.0
     command: ["sh", "-c", "while true; do sleep 3600; done"]
 YAML
 kubectl -n juniper wait --for=condition=Ready pod/sync-agent --timeout=90s

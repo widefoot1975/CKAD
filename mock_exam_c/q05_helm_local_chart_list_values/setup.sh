@@ -20,7 +20,7 @@ name: inventory
 description: Inventory service (c05 practice chart)
 type: application
 version: 0.3.0
-appVersion: "1.27"
+appVersion: "1.30"
 EOF
 
 cat > /opt/course/c05/inventory/values.yaml <<'EOF'
@@ -28,7 +28,7 @@ replicaCount: 1
 
 image:
   repository: nginx
-  tag: 1.27-alpine
+  tag: 1.30-alpine
 
 service:
   port: 80

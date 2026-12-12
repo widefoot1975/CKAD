@@ -9,7 +9,7 @@ rm -rf /opt/course/d12
 
 # 1) namespace 와 default SA 로 도는 Deployment crane-api
 kubectl create ns crane
-kubectl -n crane create deploy crane-api --image=nginx:1.27-alpine --replicas=2
+kubectl -n crane create deploy crane-api --image=nginx:1.30-alpine --replicas=2
 kubectl -n crane rollout status deploy crane-api --timeout=180s
 
 # 2) 답안 디렉터리

@@ -8,7 +8,7 @@
 
 > A rendering job needs a small, fast cache and a larger scratch area. Neither may outlive the Pod.
 >
-> 1. Create a Pod `render` in namespace `venus` with one container `app`, image `busybox:1.36`,
+> 1. Create a Pod `render` in namespace `venus` with one container `app`, image `busybox:1.37`,
 >    memory request `64Mi` and memory limit `256Mi`, and the command
 >    `sh -c 'echo warm > /cache/state; dd if=/dev/zero of=/scratch/blob bs=1M count=50; sleep 3600'`.
 > 2. Mount at `/cache` a volume named `cache` that is backed by RAM and limited to `64Mi`.
@@ -23,7 +23,7 @@
 
 렌더링 작업에는 작고 빠른 캐시와 더 큰 스크래치 공간이 필요하다. 둘 다 Pod 보다 오래 남으면 안 된다.
 
-1. `venus` 네임스페이스에 Pod `render` 를 만든다. 컨테이너는 `app` 하나, 이미지 `busybox:1.36`,
+1. `venus` 네임스페이스에 Pod `render` 를 만든다. 컨테이너는 `app` 하나, 이미지 `busybox:1.37`,
    메모리 request `64Mi`·limit `256Mi`, 명령은
    `sh -c 'echo warm > /cache/state; dd if=/dev/zero of=/scratch/blob bs=1M count=50; sleep 3600'` 이다.
 2. `/cache` 에는 RAM 기반이고 `64Mi` 로 제한된 `cache` 라는 이름의 볼륨을 마운트한다.
@@ -39,7 +39,7 @@
 **1)~3) Pod 한 번에 작성**
 
 ```bash
-kubectl -n venus run render --image=busybox:1.36 --dry-run=client -o yaml \
+kubectl -n venus run render --image=busybox:1.37 --dry-run=client -o yaml \
   -- sh -c 'echo warm > /cache/state; dd if=/dev/zero of=/scratch/blob bs=1M count=50; sleep 3600' > /tmp/b03.yaml
 ```
 
@@ -54,7 +54,7 @@ metadata:
 spec:
   containers:
   - name: app
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "echo warm > /cache/state; dd if=/dev/zero of=/scratch/blob bs=1M count=50; sleep 3600"]
     resources:
       requests:

@@ -15,7 +15,7 @@
 >    `node-role.kubernetes.io/control-plane:NoSchedule`. Delete the Deployment.
 > 2. Write the cluster's node count and the DaemonSet's `desiredNumberScheduled` and `numberReady`
 >    to `/opt/course/c02/daemonset.txt` in the form `nodes=<n> desired=<n> ready=<n>`.
-> 3. Create Job `db-migrate` in `pine` with image `busybox:1.36` running
+> 3. Create Job `db-migrate` in `pine` with image `busybox:1.37` running
 >    `sh -c 'echo migration start; sleep 5; echo migration done'`, with `backoffLimit: 2`. The Job and
 >    its Pods must be deleted automatically `120` seconds after the Job finishes.
 > 4. Before the Job disappears, save its log to `/opt/course/c02/migrate.log` (it must contain
@@ -31,7 +31,7 @@ namespace `pine` 의 Deployment `node-agent` 는 호스트 지표를 모으므�
    노드에도 떠야 한다. Deployment 는 지운다.
 2. 클러스터의 노드 수와 DaemonSet 의 `desiredNumberScheduled`, `numberReady` 를
    `nodes=<n> desired=<n> ready=<n>` 형식으로 `/opt/course/c02/daemonset.txt` 에 쓴다.
-3. `pine` 에 Job `db-migrate` 를 만든다. 이미지 `busybox:1.36`, 명령
+3. `pine` 에 Job `db-migrate` 를 만든다. 이미지 `busybox:1.37`, 명령
    `sh -c 'echo migration start; sleep 5; echo migration done'`, `backoffLimit: 2`. Job 과 그 파드는 Job 이
    끝나고 `120` 초 뒤 자동으로 지워져야 한다.
 4. Job 이 사라지기 전에 로그를 `/opt/course/c02/migrate.log` 에 저장한다(`migration done` 이 들어 있어야 한다).
@@ -78,7 +78,7 @@ spec:
         effect: NoSchedule
       containers:
       - name: agent
-        image: busybox:1.36
+        image: busybox:1.37
         command: ["sh", "-c", "echo agent running on $NODE_NAME; while true; do sleep 3600; done"]
         env:
         - name: NODE_NAME
@@ -120,7 +120,7 @@ echo "nodes=$N desired=$D ready=$R" | tee /opt/course/c02/daemonset.txt
 **3) TTL 이 있는 Job** — `kubectl create job` 에는 `--ttl` 같은 플래그가 없으므로 yaml 로 뽑아 필드를 넣습니다.
 
 ```bash
-kubectl -n pine create job db-migrate --image=busybox:1.36 --dry-run=client -o yaml \
+kubectl -n pine create job db-migrate --image=busybox:1.37 --dry-run=client -o yaml \
   -- sh -c 'echo migration start; sleep 5; echo migration done' > /tmp/job.yaml
 ```
 
@@ -138,7 +138,7 @@ spec:
       restartPolicy: Never
       containers:
       - name: db-migrate
-        image: busybox:1.36
+        image: busybox:1.37
         command: ["sh", "-c", "echo migration start; sleep 5; echo migration done"]
 ```
 

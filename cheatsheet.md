@@ -24,10 +24,10 @@ exit                          # 베이스 터미널로 돌아온 뒤 다음 문�
 `$do` 는 **`--` 앞에** 둡니다. `--` 뒤에 쓰면 컨테이너 명령의 인자가 됩니다.
 
 ```bash
-k run web --image=nginx:1.27-alpine --port=80 --labels=app=web $do > pod.yaml
-k create deploy web --image=nginx:1.27-alpine --replicas=3 --port=80 $do > deploy.yaml
-k create job pi --image=busybox:1.36 $do -- sh -c 'echo hi' > job.yaml
-k create cronjob hello --image=busybox:1.36 --schedule='*/5 * * * *' $do -- date > cj.yaml
+k run web --image=nginx:1.30-alpine --port=80 --labels=app=web $do > pod.yaml
+k create deploy web --image=nginx:1.30-alpine --replicas=3 --port=80 $do > deploy.yaml
+k create job pi --image=busybox:1.37 $do -- sh -c 'echo hi' > job.yaml
+k create cronjob hello --image=busybox:1.37 --schedule='*/5 * * * *' $do -- date > cj.yaml
 k create job manual-1 --from=cronjob/hello                    # CronJob 을 지금 한 번 실행
 k expose deploy web --port=80 --target-port=8080 --name=web-svc $do > svc.yaml
 k create svc nodeport web --tcp=80:8080 --node-port=30080 $do  # 셀렉터가 app=web 으로 만들어진다
@@ -39,7 +39,7 @@ k create role pod-reader --verb=get,list,watch --resource=pods $do > role.yaml
 k create rolebinding pod-reader --role=pod-reader --serviceaccount=<ns>:builder
 k create ingress web --class=nginx --rule='shop.example.com/api*=api:80' $do  # * = Prefix, 없으면 Exact
 k create quota q1 --hard=pods=5,requests.cpu=1,requests.memory=1Gi
-k set image deploy/web nginx=nginx:1.27            # 컨테이너이름=이미지
+k set image deploy/web nginx=nginx:1.30            # 컨테이너이름=이미지
 k set resources deploy web -c nginx --requests=cpu=100m,memory=64Mi --limits=cpu=200m,memory=128Mi
 k set env deploy/web --from=configmap/app          # envFrom 을 직접 쓰는 것보다 빠르다
 k set serviceaccount deploy web builder
@@ -81,7 +81,7 @@ k rollout history deploy web [--revision=3]
 k rollout undo deploy web [--to-revision=2]
 k rollout pause deploy web ; k rollout resume deploy web
 k rollout restart deploy web
-k annotate deploy web kubernetes.io/change-cause='image 1.27' --overwrite
+k annotate deploy web kubernetes.io/change-cause='image 1.30' --overwrite
 ```
 
 - blue/green: 두 Deployment, **Service 셀렉터만** 바꾼다 (`k patch svc web -p '{"spec":{"selector":{"version":"green"}}}'`)
@@ -116,7 +116,7 @@ k logs p -c c --previous --tail=50 --since=10m
 k logs deploy/web --all-containers --prefix
 k top pod -A --sort-by=cpu|memory ; k top pod p --containers
 k get pod p -o jsonpath='{.status.containerStatuses[*].lastState.terminated}'
-k debug -it p --image=busybox:1.36 --target=app   # 임시 컨테이너, /proc/1/root 로 대상 파일시스템
+k debug -it p --image=busybox:1.37 --target=app   # 임시 컨테이너, /proc/1/root 로 대상 파일시스템
 k debug p -it --copy-to=p-debug --container=app -- sh
 k exec -it p -c app -- sh
 ```
@@ -155,8 +155,8 @@ securityContext:
 
 ```bash
 k get endpointslice -n ns -l kubernetes.io/service-name=web      # Endpoints 는 v1.33 부터 deprecated
-k run tmp --rm -it --image=curlimages/curl:8.10.1 --restart=Never -- curl -s web.ns:80
-k run tmp --rm -it --image=busybox:1.36 --restart=Never -- nslookup web.ns.svc.cluster.local
+k run tmp --rm -it --image=curlimages/curl:8.24.0 --restart=Never -- curl -s web.ns:80
+k run tmp --rm -it --image=busybox:1.37 --restart=Never -- nslookup web.ns.svc.cluster.local
 k port-forward svc/web 8080:80 -n ns
 ```
 

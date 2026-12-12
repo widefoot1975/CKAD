@@ -32,7 +32,7 @@
 podman build -t app:v1 -f Dockerfile .
 podman save -o /opt/course/x/app.tar app:v1                     # docker-archive
 podman save --format oci-archive -o app-oci.tar app:v1
-kubectl create cronjob hello --image=busybox:1.36 --schedule='*/5 * * * *' $do -- date > cj.yaml
+kubectl create cronjob hello --image=busybox:1.37 --schedule='*/5 * * * *' $do -- date > cj.yaml
 kubectl create job manual-1 --from=cronjob/hello                # CronJob 을 지금 한 번 실행
 ```
 

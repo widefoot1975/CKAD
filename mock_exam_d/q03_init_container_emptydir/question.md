@@ -35,9 +35,9 @@ bash cleanup.sh    # 실습 후 정리
 In namespace `eagle`, the web page must be generated before the web server starts.
 
 1. Create a Pod named `eagle-web` in namespace `eagle` with an `emptyDir` volume named `html`.
-2. Add an init container named `prepare` (image `busybox:1.36`) that mounts `html` at `/work` and
+2. Add an init container named `prepare` (image `busybox:1.37`) that mounts `html` at `/work` and
    writes the text `<h1>eagle ready</h1>` to `/work/index.html`.
-3. Add a container named `web` (image `nginx:1.27-alpine`) that mounts `html` at
+3. Add a container named `web` (image `nginx:1.30-alpine`) that mounts `html` at
    `/usr/share/nginx/html`.
 4. When the Pod is `Running`, write the response of `http://localhost/` as seen from inside
    container `web` to `/opt/course/d03/response.txt`.

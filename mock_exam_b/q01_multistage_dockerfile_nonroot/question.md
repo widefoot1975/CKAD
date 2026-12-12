@@ -29,7 +29,7 @@ bash cleanup.sh    # 실습 후 정리
 ```
 
 설정 직후 `/opt/course/b01/app/` 에 Go 소스(`main.go`, `go.mod`)와 **단일 스테이지** `Dockerfile` 이 있고, 이미지 `b01-app:single`·`b01-app:multi` 와 답안 파일은 아직 없다.
-`ckad-c1` 에 `podman`(또는 `docker`)이 있어야 하고, 베이스 이미지 `docker.io/library/golang:1.23-alpine` 을 받기 위해 Docker Hub 로 인터넷 연결이 되어야 한다. 클러스터 리소스는 쓰지 않는다.
+`ckad-c1` 에 `podman`(또는 `docker`)이 있어야 하고, 베이스 이미지 `docker.io/library/golang:1.27-alpine` 을 받기 위해 Docker Hub 로 인터넷 연결이 되어야 한다. 클러스터 리소스는 쓰지 않는다.
 
 ## Task
 
@@ -38,7 +38,7 @@ resulting image is large and runs as root. Use `podman` (or `docker`) for all st
 
 1. Build the current `Dockerfile` unchanged as image `b01-app:single`.
 2. Rewrite `/opt/course/b01/app/Dockerfile` as a multi-stage build:
-   - a build stage named `build` based on `docker.io/library/golang:1.23-alpine` that compiles a
+   - a build stage named `build` based on `docker.io/library/golang:1.27-alpine` that compiles a
      statically linked binary,
    - a final stage based on `scratch` that contains only the binary at `/hello`,
    - the final image runs as UID `65532` and GID `65532`,

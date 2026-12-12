@@ -38,7 +38,7 @@ Other applications in namespace `dove` need a stable address for Deployment `dov
    of Deployment `dove-api` and forwards port `80` to container port `8080`.
 2. Using the EndpointSlice API, confirm that the Service has two ready endpoints and write their
    Pod IP addresses (separated by spaces) to `/opt/course/d15/endpoints.txt`.
-3. Create a Pod named `dove-client` (image `curlimages/curl:8.10.1`) in namespace `dove` that keeps
+3. Create a Pod named `dove-client` (image `curlimages/curl:8.24.0`) in namespace `dove` that keeps
    running with `sleep 3600`. From it, request `http://dove-api` and write the response to
    `/opt/course/d15/response.txt`.
 

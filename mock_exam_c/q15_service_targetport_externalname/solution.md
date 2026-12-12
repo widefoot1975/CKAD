@@ -17,7 +17,7 @@
 >    response body to `/opt/course/c15/port-forward.txt`.
 > 4. Create Service `orders-db` of type `ExternalName` in `yew` that resolves to
 >    `pg-primary.c15.example.net`.
-> 5. From a temporary Pod with image `busybox:1.36` in `yew`, query the `CNAME` record of
+> 5. From a temporary Pod with image `busybox:1.37` in `yew`, query the `CNAME` record of
 >    `orders-db.yew.svc.cluster.local` and save the output to `/opt/course/c15/dns.txt`. The
 >    temporary Pod must not remain afterwards.
 
@@ -32,7 +32,7 @@ namespace `yew` 의 클라이언트가 Service `orders` 에 접속하지 못한�
 3. **Service** 를 대상으로 로컬 포트 `18081` 에 `kubectl port-forward` 를 걸어 `/` 를 요청하고 응답 본문을
    `/opt/course/c15/port-forward.txt` 에 저장한다.
 4. `yew` 에 `pg-primary.c15.example.net` 으로 해석되는 `ExternalName` 타입 Service `orders-db` 를 만든다.
-5. `yew` 에서 이미지 `busybox:1.36` 의 임시 파드로 `orders-db.yew.svc.cluster.local` 의 `CNAME` 레코드를 조회하고 출력을
+5. `yew` 에서 이미지 `busybox:1.37` 의 임시 파드로 `orders-db.yew.svc.cluster.local` 의 `CNAME` 레코드를 조회하고 출력을
    `/opt/course/c15/dns.txt` 에 저장한다. 임시 파드는 끝난 뒤 남아 있으면 안 된다.
 
 ## 모범 풀이
@@ -104,7 +104,7 @@ ExternalName 은 selector·ClusterIP·EndpointSlice 가 없고, CoreDNS 가 `ord
 **5) CNAME 조회 — 끝나면 지워지는 임시 파드**
 
 ```bash
-kubectl -n yew run dns-test --image=busybox:1.36 --rm -i --restart=Never -- \
+kubectl -n yew run dns-test --image=busybox:1.37 --rm -i --restart=Never -- \
   nslookup -type=CNAME orders-db.yew.svc.cluster.local | tee /opt/course/c15/dns.txt
 # Server:    10.96.0.10
 # Address:   10.96.0.10:53
@@ -142,7 +142,7 @@ flowchart LR
 kubectl -n yew get svc orders -o jsonpath='{.spec.ports[0].targetPort}{"\n"}'        # http
 cat /opt/course/c15/endpointslice-port.txt                                          # 5678
 cat /opt/course/c15/port-forward.txt                                                # orders ok
-kubectl -n yew run t --image=busybox:1.36 --rm -i --restart=Never -- wget -qO- -T 3 http://orders   # orders ok
+kubectl -n yew run t --image=busybox:1.37 --rm -i --restart=Never -- wget -qO- -T 3 http://orders   # orders ok
 kubectl -n yew get svc orders-db -o jsonpath='{.spec.type} {.spec.externalName}{"\n"}'   # ExternalName pg-primary.c15.example.net
 kubectl -n yew get endpointslice -l kubernetes.io/service-name=orders-db            # No resources found
 grep 'canonical name = pg-primary.c15.example.net' /opt/course/c15/dns.txt

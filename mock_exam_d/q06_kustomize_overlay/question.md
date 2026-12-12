@@ -28,7 +28,7 @@ bash setup.sh      # 환경 만들기
 bash cleanup.sh    # 실습 후 정리
 ```
 
-설정 직후 `/opt/course/d06/base/`(Deployment `web` 과 Service `web`, 이미지 `nginx:1.27`, replicas 1)와 `/opt/course/d06/overlays/prod/kustomization.yaml`(namespace `sparrow`, base 참조만 있음)이 있다. namespace `sparrow` 는 비어 있다.
+설정 직후 `/opt/course/d06/base/`(Deployment `web` 과 Service `web`, 이미지 `nginx:1.30`, replicas 1)와 `/opt/course/d06/overlays/prod/kustomization.yaml`(namespace `sparrow`, base 참조만 있음)이 있다. namespace `sparrow` 는 비어 있다.
 
 ## Task
 
@@ -37,10 +37,10 @@ overlay `/opt/course/d06/overlays/prod/`. Change only the overlay's `kustomizati
 edit any file in `base/`.
 
 1. Make every resource name of the overlay start with the prefix `prod-`.
-2. Change the tag of image `nginx` to `1.27-alpine` using the `images` field.
+2. Change the tag of image `nginx` to `1.30-alpine` using the `images` field.
 3. Set the replica count of the Deployment to `3` using the `replicas` field.
 4. Apply the overlay with `kubectl apply -k` so that Deployment `prod-web` runs 3 ready Pods with
-   image `nginx:1.27-alpine` in namespace `sparrow`.
+   image `nginx:1.30-alpine` in namespace `sparrow`.
 
 ## My attempt
 

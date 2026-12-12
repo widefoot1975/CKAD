@@ -71,12 +71,12 @@ spec:
     spec:
       containers:
       - name: api
-        image: nginx:1.27-alpine
+        image: nginx:1.30-alpine
         resources:
           requests: {cpu: 50m, memory: 64Mi}
           limits: {cpu: 200m, memory: 128Mi}
       - name: metrics
-        image: busybox:1.36
+        image: busybox:1.37
         command: ["sh", "-c", "while true; do sleep 30; done"]
         resources:
           requests: {cpu: 10m, memory: 16Mi}
@@ -84,7 +84,7 @@ YAML
 
 # 4) 정책이 실제로 동작하기 시작할 때까지 기다린다 (server dry-run 이 거부되면 준비 완료)
 for i in $(seq 1 30); do
-  if ! kubectl -n callisto create deployment b12-probe --image=nginx:1.27-alpine \
+  if ! kubectl -n callisto create deployment b12-probe --image=nginx:1.30-alpine \
        --dry-run=server -o name >/dev/null 2>&1; then
     break
   fi

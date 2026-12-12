@@ -9,9 +9,9 @@
 > In namespace `eagle`, the web page must be generated before the web server starts.
 >
 > 1. Create a Pod named `eagle-web` in namespace `eagle` with an `emptyDir` volume named `html`.
-> 2. Add an init container named `prepare` (image `busybox:1.36`) that mounts `html` at `/work` and
+> 2. Add an init container named `prepare` (image `busybox:1.37`) that mounts `html` at `/work` and
 >    writes the text `<h1>eagle ready</h1>` to `/work/index.html`.
-> 3. Add a container named `web` (image `nginx:1.27-alpine`) that mounts `html` at
+> 3. Add a container named `web` (image `nginx:1.30-alpine`) that mounts `html` at
 >    `/usr/share/nginx/html`.
 > 4. When the Pod is `Running`, write the response of `http://localhost/` as seen from inside
 >    container `web` to `/opt/course/d03/response.txt`.
@@ -21,9 +21,9 @@
 `eagle` 네임스페이스에서는 웹 서버가 시작되기 전에 웹 페이지가 만들어져 있어야 한다.
 
 1. `eagle` 네임스페이스에 `emptyDir` 볼륨 `html` 을 가진 Pod `eagle-web` 을 만든다.
-2. init 컨테이너 `prepare`(이미지 `busybox:1.36`)를 추가한다. `html` 을 `/work` 에 마운트하고
+2. init 컨테이너 `prepare`(이미지 `busybox:1.37`)를 추가한다. `html` 을 `/work` 에 마운트하고
    `/work/index.html` 에 `<h1>eagle ready</h1>` 라는 글자를 쓴다.
-3. 컨테이너 `web`(이미지 `nginx:1.27-alpine`)을 추가하고 `html` 을 `/usr/share/nginx/html` 에 마운트한다.
+3. 컨테이너 `web`(이미지 `nginx:1.30-alpine`)을 추가하고 `html` 을 `/usr/share/nginx/html` 에 마운트한다.
 4. 파드가 `Running` 이 되면 컨테이너 `web` 안에서 본 `http://localhost/` 의 응답을
    `/opt/course/d03/response.txt` 에 적는다.
 
@@ -33,7 +33,7 @@
 
 ```bash
 export do="--dry-run=client -o yaml"
-kubectl -n eagle run eagle-web --image=nginx:1.27-alpine $do > pod.yaml
+kubectl -n eagle run eagle-web --image=nginx:1.30-alpine $do > pod.yaml
 ```
 
 ```yaml
@@ -48,14 +48,14 @@ spec:
     emptyDir: {}
   initContainers:
   - name: prepare
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "echo '<h1>eagle ready</h1>' > /work/index.html"]
     volumeMounts:
     - name: html
       mountPath: /work
   containers:
   - name: web                       # run 이 만든 이름 eagle-web → web 으로 고친다
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     volumeMounts:
     - name: html
       mountPath: /usr/share/nginx/html
@@ -77,15 +77,15 @@ kubectl -n eagle exec eagle-web -c web -- wget -qO- http://localhost/ > /opt/cou
 cat /opt/course/d03/response.txt           # <h1>eagle ready</h1>
 ```
 
-`nginx:1.27-alpine` 에는 `curl` 이 없지만 busybox `wget` 이 있습니다. 컨테이너가 둘 이상(init 포함)이면
+`nginx:1.30-alpine` 에는 `curl` 이 없지만 busybox `wget` 이 있습니다. 컨테이너가 둘 이상(init 포함)이면
 `-c web` 을 붙여 대상 컨테이너를 정합니다.
 
 ### 그림 — init 컨테이너와 emptyDir
 
 ```mermaid
 flowchart LR
-    I["init 컨테이너 prepare<br/>busybox:1.36<br/>/work/index.html 작성 후 종료(0)"] -->|"쓴다"| V[("emptyDir html")]
-    V -->|"읽는다<br/>/usr/share/nginx/html"| W["컨테이너 web<br/>nginx:1.27-alpine"]
+    I["init 컨테이너 prepare<br/>busybox:1.37<br/>/work/index.html 작성 후 종료(0)"] -->|"쓴다"| V[("emptyDir html")]
+    V -->|"읽는다<br/>/usr/share/nginx/html"| W["컨테이너 web<br/>nginx:1.30-alpine"]
     I -.->|"성공해야 시작"| W
     W --> R["GET / → &lt;h1&gt;eagle ready&lt;/h1&gt;"]
 ```

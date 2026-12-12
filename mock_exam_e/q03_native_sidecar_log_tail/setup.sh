@@ -21,7 +21,7 @@ metadata:
 spec:
   containers:
   - name: app
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "i=0; while true; do echo \"$(date) request $i\" >> /var/log/app/app.log; i=$((i+1)); sleep 2; done"]
     volumeMounts:
     - name: logs

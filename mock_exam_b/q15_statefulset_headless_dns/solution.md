@@ -16,7 +16,7 @@
 >    IP. StatefulSet `kvstore` must keep its name, labels, image and 3 replicas.
 > 3. In `/opt/course/b15/fixes.txt`, write one line per object you had to change, in the form
 >    `<kind>/<name> <field> <old value> -> <new value>`.
-> 4. From a temporary Pod with image `busybox:1.36`, run `nslookup` for
+> 4. From a temporary Pod with image `busybox:1.37`, run `nslookup` for
 >    `kvstore-0.kvstore.triton.svc.cluster.local` and write the output to
 >    `/opt/course/b15/pod-dns.txt`. Then run `nslookup` for `kvstore.triton.svc.cluster.local` and
 >    write the output, which must list the addresses of all 3 Pods, to `/opt/course/b15/svc-dns.txt`.
@@ -30,7 +30,7 @@ Service `kvstore` 는 있지만 파드별 이름이 풀리지 않는다.
 2. Service `kvstore` 는 이름, 셀렉터, 포트 `6379` 를 유지하고 cluster IP 가 없어야 한다. StatefulSet `kvstore` 는 이름,
    레이블, 이미지, 레플리카 3 을 유지한다.
 3. 바꿔야 했던 객체마다 한 줄씩 `<kind>/<name> <field> <old value> -> <new value>` 형식으로 `/opt/course/b15/fixes.txt` 에 적는다.
-4. 이미지 `busybox:1.36` 의 임시 Pod 에서 `kvstore-0.kvstore.triton.svc.cluster.local` 을 `nslookup` 해 출력을
+4. 이미지 `busybox:1.37` 의 임시 Pod 에서 `kvstore-0.kvstore.triton.svc.cluster.local` 을 `nslookup` 해 출력을
    `/opt/course/b15/pod-dns.txt` 에 적는다. 이어서 `kvstore.triton.svc.cluster.local` 을 `nslookup` 해, 파드 3개의 주소가
    모두 나오는 출력을 `/opt/course/b15/svc-dns.txt` 에 적는다.
 
@@ -106,9 +106,9 @@ flowchart LR
 **4) DNS 확인**
 
 ```bash
-kubectl -n triton run dns-test --image=busybox:1.36 --restart=Never --rm -i -- \
+kubectl -n triton run dns-test --image=busybox:1.37 --restart=Never --rm -i -- \
   nslookup kvstore-0.kvstore.triton.svc.cluster.local > /opt/course/b15/pod-dns.txt
-kubectl -n triton run dns-test --image=busybox:1.36 --restart=Never --rm -i -- \
+kubectl -n triton run dns-test --image=busybox:1.37 --restart=Never --rm -i -- \
   nslookup kvstore.triton.svc.cluster.local > /opt/course/b15/svc-dns.txt
 cat /opt/course/b15/svc-dns.txt
 # Name:	kvstore.triton.svc.cluster.local
@@ -127,7 +127,7 @@ grep -A1 'kvstore-0.kvstore' /opt/course/b15/pod-dns.txt
 kubectl -n triton get svc kvstore -o jsonpath='{.spec.clusterIP} {.spec.ports[0].port} {.spec.selector}{"\n"}'
 # None 6379 {"app":"kvstore"}
 kubectl -n triton get sts kvstore -o jsonpath='{.spec.serviceName} {.spec.replicas} {.spec.template.spec.containers[0].image}{"\n"}'
-# kvstore 3 redis:7.4-alpine
+# kvstore 3 redis:8.12-alpine
 kubectl get endpointslice -n triton -l kubernetes.io/service-name=kvstore \
   -o jsonpath='{range .items[*].endpoints[*]}{.hostname}{" "}{.addresses[0]}{"\n"}{end}'
 # kvstore-0 10.244.1.12 ...

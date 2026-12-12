@@ -15,12 +15,12 @@
 >    `delta` and this values file into `/opt/course/a05/rendered.yaml`.
 > 3. Install release `inventory` from the local chart into namespace `delta` (create the
 >    namespace) with this values file. Its Deployment must have 2 ready Pods.
-> 4. Upgrade the release so that `image.tag` is `1.27-alpine-broken`, keeping every value from
+> 4. Upgrade the release so that `image.tag` is `1.30-alpine-broken`, keeping every value from
 >    step 1. Write the waiting reason of the new Pod's container (as shown in its status) to
 >    `/opt/course/a05/upgrade-error.txt`.
 > 5. Roll the release back to revision `1`. Write the output of `helm history` for the release to
 >    `/opt/course/a05/history.txt`. The Deployment must again run 2 ready Pods with image
->    `nginx:1.27-alpine`.
+>    `nginx:1.30-alpine`.
 
 **해석**
 
@@ -33,10 +33,10 @@
    `/opt/course/a05/rendered.yaml` 에 저장한다.
 3. 로컬 차트로 릴리스 `inventory` 를 `delta` 네임스페이스(함께 생성)에 이 values 파일로 설치한다. 그 Deployment 는
    Ready Pod 2개여야 한다.
-4. `image.tag` 가 `1.27-alpine-broken` 이 되도록 릴리스를 업그레이드하되, 1번의 값은 모두 유지한다. 새 Pod 컨테이너의
+4. `image.tag` 가 `1.30-alpine-broken` 이 되도록 릴리스를 업그레이드하되, 1번의 값은 모두 유지한다. 새 Pod 컨테이너의
    대기 사유(status 에 보이는 값)를 `/opt/course/a05/upgrade-error.txt` 에 쓴다.
 5. 릴리스를 리비전 `1` 로 롤백한다. 릴리스의 `helm history` 출력을 `/opt/course/a05/history.txt` 에 쓴다.
-   Deployment 는 다시 이미지 `nginx:1.27-alpine` 인 Ready Pod 2개로 돌아야 한다.
+   Deployment 는 다시 이미지 `nginx:1.30-alpine` 인 Ready Pod 2개로 돌아야 한다.
 
 ## 모범 풀이
 
@@ -48,7 +48,7 @@ helm show values /opt/course/a05/chart
 # replicaCount: 1
 # image:
 #   repository: nginx
-#   tag: 1.27-alpine
+#   tag: 1.30-alpine
 # podLabels: {}
 # service:
 #   port: 80
@@ -73,7 +73,7 @@ helm template inventory /opt/course/a05/chart -n delta -f /opt/course/a05/values
 grep -E 'replicas:|team:|image:' /opt/course/a05/rendered.yaml
 #   replicas: 2
 #         team: delta
-#         image: "nginx:1.27-alpine"
+#         image: "nginx:1.30-alpine"
 ```
 
 `helm template` 은 클러스터에 아무것도 만들지 않고 릴리스 기록도 남기지 않습니다. 순서는
@@ -91,8 +91,8 @@ kubectl -n delta rollout status deploy inventory
 
 ```bash
 helm upgrade inventory /opt/course/a05/chart -n delta \
-  -f /opt/course/a05/values-delta.yaml --set image.tag=1.27-alpine-broken
-# (또는 --reuse-values --set image.tag=1.27-alpine-broken)
+  -f /opt/course/a05/values-delta.yaml --set image.tag=1.30-alpine-broken
+# (또는 --reuse-values --set image.tag=1.30-alpine-broken)
 kubectl -n delta get pod -l app.kubernetes.io/instance=inventory
 # inventory-6d9...-aaaaa   1/1   Running            0   2m     ← 이전 Pod 2개는 그대로
 # inventory-6d9...-bbbbb   1/1   Running            0   2m
@@ -118,9 +118,9 @@ kubectl -n delta rollout status deploy inventory
 helm history inventory -n delta > /opt/course/a05/history.txt
 cat /opt/course/a05/history.txt
 # REVISION  UPDATED  STATUS      CHART            APP VERSION  DESCRIPTION
-# 1         ...      superseded  inventory-0.3.0  1.27         Install complete
-# 2         ...      superseded  inventory-0.3.0  1.27         Upgrade complete
-# 3         ...      deployed    inventory-0.3.0  1.27         Rollback to 1
+# 1         ...      superseded  inventory-0.3.0  1.30         Install complete
+# 2         ...      superseded  inventory-0.3.0  1.30         Upgrade complete
+# 3         ...      deployed    inventory-0.3.0  1.30         Rollback to 1
 ```
 
 롤백은 리비전 1 을 **되살리는 것이 아니라 리비전 1 의 내용으로 새 리비전 3 을 만듭니다**. 그래서 히스토리는 3줄이고
@@ -130,7 +130,7 @@ cat /opt/course/a05/history.txt
 
 ```mermaid
 flowchart LR
-    D["차트 기본값<br/>replicaCount 1 · tag 1.27-alpine"] --> R1
+    D["차트 기본값<br/>replicaCount 1 · tag 1.30-alpine"] --> R1
     F["values-delta.yaml<br/>replicaCount 2 · team=delta"] --> R1["rev 1 install<br/>2 Pod Ready"]
     R1 -->|"upgrade -f values-delta.yaml<br/>--set image.tag=...-broken"| R2["rev 2 deployed<br/>새 Pod ImagePullBackOff"]
     R2 -->|"helm rollback inventory 1"| R3["rev 3 = rev 1 내용<br/>DESCRIPTION Rollback to 1"]
@@ -148,7 +148,7 @@ helm -n delta list                                      # inventory  REVISION 3 
 helm -n delta get values inventory                      # replicaCount: 2, podLabels.team: delta
 kubectl -n delta get deploy inventory \
   -o jsonpath='{.status.readyReplicas} {.spec.template.spec.containers[0].image} {.spec.template.metadata.labels.team}{"\n"}'
-# 2 nginx:1.27-alpine delta
+# 2 nginx:1.30-alpine delta
 cat /opt/course/a05/upgrade-error.txt /opt/course/a05/history.txt
 ```
 

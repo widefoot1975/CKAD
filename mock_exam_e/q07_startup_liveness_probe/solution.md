@@ -48,7 +48,7 @@ metadata:
 spec:
   containers:
   - name: app
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "echo booting; sleep 40; mkdir -p /www; echo ok > /www/healthz; touch /tmp/started; echo started; exec httpd -f -p 8080 -h /www"]
     ports:
     - containerPort: 8080

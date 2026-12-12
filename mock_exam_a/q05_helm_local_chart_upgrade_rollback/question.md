@@ -29,7 +29,7 @@ bash cleanup.sh    # 실습 후 정리
 ```
 
 설정 직후 `/opt/course/a05/chart/` 에 로컬 차트 `inventory` 가 있고, namespace `delta` 와 릴리스 `inventory` 는 없다. 차트 저장소는 쓰지 않는다.
-`helm` 이 설치되어 있어야 하고, 노드가 `nginx:1.27-alpine` 이미지를 받을 수 있어야 한다.
+`helm` 이 설치되어 있어야 하고, 노드가 `nginx:1.30-alpine` 이미지를 받을 수 있어야 한다.
 
 ## Task
 
@@ -42,12 +42,12 @@ through a failed upgrade and recover.
    `delta` and this values file into `/opt/course/a05/rendered.yaml`.
 3. Install release `inventory` from the local chart into namespace `delta` (create the
    namespace) with this values file. Its Deployment must have 2 ready Pods.
-4. Upgrade the release so that `image.tag` is `1.27-alpine-broken`, keeping every value from
+4. Upgrade the release so that `image.tag` is `1.30-alpine-broken`, keeping every value from
    step 1. Write the waiting reason of the new Pod's container (as shown in its status) to
    `/opt/course/a05/upgrade-error.txt`.
 5. Roll the release back to revision `1`. Write the output of `helm history` for the release to
    `/opt/course/a05/history.txt`. The Deployment must again run 2 ready Pods with image
-   `nginx:1.27-alpine`.
+   `nginx:1.30-alpine`.
 
 ## My attempt
 

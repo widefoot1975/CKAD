@@ -21,7 +21,7 @@ spec:
   restartPolicy: Always
   containers:
   - name: worker
-    image: busybox:1.36
+    image: busybox:1.37
     command:
     - sh
     - -c

@@ -31,7 +31,7 @@ spec:
     spec:
       containers:
       - name: agent
-        image: busybox:1.36
+        image: busybox:1.37
         command: ["sh", "-c", "echo agent running on $NODE_NAME; while true; do sleep 3600; done"]
         env:
         - name: NODE_NAME

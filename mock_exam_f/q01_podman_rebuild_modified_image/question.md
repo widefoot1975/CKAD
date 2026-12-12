@@ -29,7 +29,7 @@ bash cleanup.sh    # 실습 후 정리
 ```
 
 설정 직후 `/opt/course/f01/build/` 에 `Dockerfile` 과 `greet.sh` 가 있고, 이미지 `localhost/f01-greeter:v1` 만 빌드되어 있다. `:v2` 이미지와 tar 파일은 없다.
-`ckad-c1` 에 `podman`(없으면 `docker`)이 있어야 하고, `docker.io` 에서 `busybox:1.36` 을 받을 수 있어야 한다. 클러스터는 쓰지 않는다.
+`ckad-c1` 에 `podman`(없으면 `docker`)이 있어야 하고, `docker.io` 에서 `busybox:1.37` 을 받을 수 있어야 한다. 클러스터는 쓰지 않는다.
 
 ## Task
 

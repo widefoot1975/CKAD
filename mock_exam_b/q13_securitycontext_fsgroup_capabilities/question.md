@@ -36,7 +36,7 @@ bash cleanup.sh    # 실습 후 정리
 A small web server must run in namespace `phobos` without root privileges and still serve on port
 `80`. Files it writes to its data volume must be group-owned by the shared group `2000`.
 
-1. Create Pod `edge` in `phobos` with one container `web`, image `busybox:1.36`, and the command
+1. Create Pod `edge` in `phobos` with one container `web`, image `busybox:1.37`, and the command
    `sh -c 'echo hello-b13 > /data/index.html && exec httpd -f -p 80 -h /data'`. Mount an `emptyDir`
    volume named `data` at `/data`.
 2. All processes in the Pod run as UID `1000` and primary GID `3000`, volumes are owned by group

@@ -77,7 +77,7 @@ spec:
     spec:
       containers:
       - name: ledger
-        image: nginx:1.27-alpine
+        image: nginx:1.30-alpine
 ---
 apiVersion: batch/v1                # batch/v1beta1 → batch/v1 (구조는 같다)
 kind: CronJob
@@ -93,7 +93,7 @@ spec:
           restartPolicy: OnFailure
           containers:
           - name: cleanup
-            image: busybox:1.36
+            image: busybox:1.37
             command: ["sh", "-c", "echo cleaning ledger"]
 ```
 

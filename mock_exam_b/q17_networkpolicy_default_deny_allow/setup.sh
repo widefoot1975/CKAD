@@ -26,7 +26,7 @@ metadata:
 spec:
   containers:
   - name: api
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "mkdir -p /www && echo api > /www/index.html && exec httpd -f -p 8080 -h /www"]
     ports:
     - containerPort: 8080
@@ -41,7 +41,7 @@ metadata:
 spec:
   containers:
   - name: redis
-    image: redis:7.4-alpine
+    image: redis:8.12-alpine
     ports:
     - containerPort: 6379
 ---
@@ -85,7 +85,7 @@ YAML
 
 # 3) 클라이언트 파드 (miranda 는 허용 대상, charon 은 아님)
 for ns in miranda charon; do
-  kubectl -n "$ns" run client --image=curlimages/curl:8.10.1 --labels=app=client \
+  kubectl -n "$ns" run client --image=curlimages/curl:8.24.0 --labels=app=client \
     --command -- sleep 86400
 done
 

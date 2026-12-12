@@ -28,7 +28,7 @@ bash setup.sh      # 환경 만들기
 bash cleanup.sh    # 실습 후 정리
 ```
 
-설정 직후 namespace `triton` 에 StatefulSet `kvstore`(3개, `redis:7.4-alpine`)와 Service `kvstore`(6379)가 있다. 파드 3개는 `Running` 이지만 `kvstore-0.kvstore.triton.svc.cluster.local` 같은 파드별 이름은 풀리지 않는다.
+설정 직후 namespace `triton` 에 StatefulSet `kvstore`(3개, `redis:8.12-alpine`)와 Service `kvstore`(6379)가 있다. 파드 3개는 `Running` 이지만 `kvstore-0.kvstore.triton.svc.cluster.local` 같은 파드별 이름은 풀리지 않는다.
 `/opt/course/b15/` 는 비어 있다. 볼륨이 없는 StatefulSet 이라 파드를 다시 만들어도 잃을 데이터는 없다.
 
 ## Task
@@ -43,7 +43,7 @@ resolve.
    IP. StatefulSet `kvstore` must keep its name, labels, image and 3 replicas.
 3. In `/opt/course/b15/fixes.txt`, write one line per object you had to change, in the form
    `<kind>/<name> <field> <old value> -> <new value>`.
-4. From a temporary Pod with image `busybox:1.36`, run `nslookup` for
+4. From a temporary Pod with image `busybox:1.37`, run `nslookup` for
    `kvstore-0.kvstore.triton.svc.cluster.local` and write the output to
    `/opt/course/b15/pod-dns.txt`. Then run `nslookup` for `kvstore.triton.svc.cluster.local` and
    write the output, which must list the addresses of all 3 Pods, to `/opt/course/b15/svc-dns.txt`.

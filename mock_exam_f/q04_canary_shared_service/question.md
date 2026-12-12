@@ -43,7 +43,7 @@ reaches it.
 2. Do not modify Service `shop` or Deployment `shop-stable`. Confirm that the EndpointSlice of
    Service `shop` now lists `5` ready endpoints, and write that number to
    `/opt/course/f04/endpoints.txt`.
-3. From a temporary Pod using image `curlimages/curl:8.10.1`, send 20 requests to
+3. From a temporary Pod using image `curlimages/curl:8.24.0`, send 20 requests to
    `http://shop.danube` and write the responses, one per line, to `/opt/course/f04/responses.txt`.
 
 ## My attempt

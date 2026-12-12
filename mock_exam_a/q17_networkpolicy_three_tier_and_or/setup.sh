@@ -25,7 +25,7 @@ metadata:
 spec:
   containers:
   - name: client
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sleep", "86400"]
 ---
 apiVersion: v1
@@ -38,7 +38,7 @@ metadata:
 spec:
   containers:
   - name: client
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sleep", "86400"]
 ---
 apiVersion: v1
@@ -51,7 +51,7 @@ metadata:
 spec:
   containers:
   - name: client
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sleep", "86400"]
 ---
 apiVersion: v1
@@ -64,7 +64,7 @@ metadata:
 spec:
   containers:
   - name: api
-    image: python:3.12-alpine
+    image: python:3.14-alpine
     command: ["python", "-m", "http.server", "5678"]
     ports:
     - containerPort: 5678
@@ -91,7 +91,7 @@ metadata:
 spec:
   containers:
   - name: redis
-    image: redis:7.4-alpine
+    image: redis:8.12-alpine
     ports:
     - containerPort: 6379
 ---

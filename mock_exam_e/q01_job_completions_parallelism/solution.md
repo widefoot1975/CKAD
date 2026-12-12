@@ -9,7 +9,7 @@
 > A batch step must process six work items, two at a time, and the team wants every pod's output
 > kept in one file.
 >
-> 1. In namespace `ruby`, create a Job named `batch-counter` using image `busybox:1.36` that runs
+> 1. In namespace `ruby`, create a Job named `batch-counter` using image `busybox:1.37` that runs
 >    `sh -c 'echo "item done by $(hostname)"; sleep 5'`.
 > 2. The Job must need `6` successful completions, run at most `2` pods at the same time, and give
 >    up after `3` retries (`backoffLimit`).
@@ -21,7 +21,7 @@
 배치 단계 하나가 작업 항목 6개를 한 번에 2개씩 처리해야 하고, 팀은 모든 파드의 출력을 한 파일에
 모아 두고 싶어 한다.
 
-1. `ruby` 네임스페이스에 이미지 `busybox:1.36` 으로 Job `batch-counter` 를 만든다. 실행 명령은
+1. `ruby` 네임스페이스에 이미지 `busybox:1.37` 으로 Job `batch-counter` 를 만든다. 실행 명령은
    `sh -c 'echo "item done by $(hostname)"; sleep 5'` 이다.
 2. 이 Job 은 성공 완료 `6` 회가 필요하고, 동시에 최대 `2` 개의 파드만 돌리며, 재시도 `3` 회 후
    포기한다(`backoffLimit`).
@@ -34,7 +34,7 @@
 
 ```bash
 export do="--dry-run=client -o yaml"
-kubectl -n ruby create job batch-counter --image=busybox:1.36 $do \
+kubectl -n ruby create job batch-counter --image=busybox:1.37 $do \
   -- sh -c 'echo "item done by $(hostname)"; sleep 5' > /tmp/e01.yaml
 ```
 
@@ -58,7 +58,7 @@ spec:
       restartPolicy: Never
       containers:
       - name: batch-counter
-        image: busybox:1.36
+        image: busybox:1.37
         command: ["sh", "-c", "echo \"item done by $(hostname)\"; sleep 5"]
 ```
 

@@ -28,7 +28,7 @@ bash setup.sh      # 환경 만들기
 bash cleanup.sh    # 실습 후 정리
 ```
 
-설정 직후 `aspen` 에 Deployment `checkout`(replicas 2, 컨테이너 `web`, `nginx:1.27-alpine`)과 Service `checkout`(80)이 있다. probe 와 lifecycle hook 은 없고 `terminationGracePeriodSeconds` 는 `15` 로 되어 있다.
+설정 직후 `aspen` 에 Deployment `checkout`(replicas 2, 컨테이너 `web`, `nginx:1.30-alpine`)과 Service `checkout`(80)이 있다. probe 와 lifecycle hook 은 없고 `terminationGracePeriodSeconds` 는 `15` 로 되어 있다.
 
 ## Task
 

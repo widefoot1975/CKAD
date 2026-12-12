@@ -28,7 +28,7 @@ bash setup.sh      # 환경 만들기
 bash cleanup.sh    # 실습 후 정리
 ```
 
-설정 직후 namespace `kestrel` 에 Deployment `kestrel-app`(replicas 2, 컨테이너 `app`, 이미지 `nginx:1.27-alpine`, 포트 80)이 Ready 로 있고, probe 는 하나도 없다.
+설정 직후 namespace `kestrel` 에 Deployment `kestrel-app`(replicas 2, 컨테이너 `app`, 이미지 `nginx:1.30-alpine`, 포트 80)이 Ready 로 있고, probe 는 하나도 없다.
 
 ## Task
 

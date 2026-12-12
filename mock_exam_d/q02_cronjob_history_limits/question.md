@@ -35,7 +35,7 @@ bash cleanup.sh    # 실습 후 정리
 The `falcon` team needs a small report task that runs on a fixed schedule in namespace `falcon`.
 
 1. Create a CronJob named `falcon-report` in namespace `falcon` that runs every 5 minutes. Its
-   container is named `report`, uses image `busybox:1.36` and runs
+   container is named `report`, uses image `busybox:1.37` and runs
    `sh -c 'date; echo falcon report done'`.
 2. The CronJob must keep at most `2` successful Jobs and at most `4` failed Jobs in its history,
    and its Pods must use `restartPolicy: OnFailure`.

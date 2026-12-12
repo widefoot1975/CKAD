@@ -28,7 +28,7 @@ spec:
     spec:
       containers:
       - name: web
-        image: nginx:1.27-alpine
+        image: nginx:1.30-alpine
         ports:
         - containerPort: 80
         resources:
@@ -80,7 +80,7 @@ spec:
           restartPolicy: OnFailure
           containers:
           - name: cleanup
-            image: busybox:1.36
+            image: busybox:1.37
             command: ["sh", "-c", "echo cleanup"]
 ---
 apiVersion: policy/v1beta1

@@ -65,7 +65,7 @@ spec:
     runAsNonRoot: true
   containers:
   - name: web
-    image: nginxinc/nginx-unprivileged:1.27-alpine
+    image: nginxinc/nginx-unprivileged:1.30-alpine
     ports:
     - containerPort: 8080
     securityContext:               # 컨테이너 수준: 같은 필드는 이쪽이 이긴다
@@ -80,7 +80,7 @@ spec:
     - name: cache
       mountPath: /var/cache/nginx
   - name: helper
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "while true; do sleep 3600; done"]
   volumes:
   - name: tmp

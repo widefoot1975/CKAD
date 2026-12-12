@@ -34,7 +34,7 @@ metadata:
 spec:
   containers:
   - name: buffer
-    image: python:3.12-alpine
+    image: python:3.14-alpine
     command: ["python3", "-c", "import time; b=b'x'*(200*1024*1024); print('buffer filled', flush=True); time.sleep(86400)"]
     resources:
       requests:
@@ -52,7 +52,7 @@ metadata:
 spec:
   containers:
   - name: web
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
 ---
 apiVersion: v1
 kind: Pod
@@ -64,7 +64,7 @@ metadata:
 spec:
   containers:
   - name: report
-    image: python:3.12-alpine
+    image: python:3.14-alpine
     command: ["python3", "-c", "import time; b=b'x'*(100*1024*1024); print('report cache ready', flush=True); time.sleep(86400)"]
     resources:
       requests:
@@ -89,7 +89,7 @@ spec:
     spec:
       containers:
       - name: fetch
-        image: busybox:1.36
+        image: busybox:1.37
         command: ["sh", "-c", "while true; do echo fetching; sleep 30; done"]
         resources:
           requests:
@@ -97,7 +97,7 @@ spec:
           limits:
             memory: 64Mi
       - name: resize
-        image: python:3.12-alpine
+        image: python:3.14-alpine
         command: ["python3", "-c", "import time; print('loading model (48MB)', flush=True); b=b'x'*(48*1024*1024); print('model loaded', flush=True); time.sleep(86400)"]
         resources:
           requests:

@@ -36,7 +36,7 @@ Deployment `api` in namespace `seine` (container `web`) must move to a new image
 settings. Both changes must be rolled out together as a single new revision.
 
 1. Pause the rollout of Deployment `api`.
-2. While it is paused, change the image of container `web` to `nginx:1.27-alpine` and set its
+2. While it is paused, change the image of container `web` to `nginx:1.30-alpine` and set its
    resources to requests `cpu=100m,memory=64Mi` and limits `cpu=200m,memory=128Mi`. Record the
    change cause `switch to nginx with resources` in the annotation `kubernetes.io/change-cause`.
 3. Resume the rollout, wait until it has finished, and write the output of

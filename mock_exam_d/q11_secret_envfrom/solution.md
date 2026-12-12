@@ -10,7 +10,7 @@
 >
 > 1. Create a generic Secret named `pelican-db` in namespace `pelican` with the keys
 >    `DB_USER=pelican`, `DB_PASSWORD=p3lican-s3cret` and `DB_HOST=db.pelican.svc`.
-> 2. Create a Pod named `pelican-app` in namespace `pelican` (image `busybox:1.36`, command
+> 2. Create a Pod named `pelican-app` in namespace `pelican` (image `busybox:1.37`, command
 >    `sleep 3600`) that receives all keys of the Secret as environment variables using `envFrom`.
 > 3. Write the value of `DB_HOST` as seen inside the running container to
 >    `/opt/course/d11/db-host.txt`.
@@ -21,7 +21,7 @@
 
 1. `pelican` 네임스페이스에 키 `DB_USER=pelican`, `DB_PASSWORD=p3lican-s3cret`, `DB_HOST=db.pelican.svc`
    를 가진 generic Secret `pelican-db` 를 만든다.
-2. `pelican` 네임스페이스에 Pod `pelican-app`(이미지 `busybox:1.36`, 명령 `sleep 3600`)을 만들고, `envFrom`
+2. `pelican` 네임스페이스에 Pod `pelican-app`(이미지 `busybox:1.37`, 명령 `sleep 3600`)을 만들고, `envFrom`
    으로 Secret 의 모든 키를 환경 변수로 받게 한다.
 3. 실행 중인 컨테이너 안에서 본 `DB_HOST` 값을 `/opt/course/d11/db-host.txt` 에 적는다.
 
@@ -43,7 +43,7 @@ kubectl -n pelican create secret generic pelican-db \
 
 ```bash
 export do="--dry-run=client -o yaml"
-kubectl -n pelican run pelican-app --image=busybox:1.36 $do --command -- sleep 3600 > pod.yaml
+kubectl -n pelican run pelican-app --image=busybox:1.37 $do --command -- sleep 3600 > pod.yaml
 ```
 
 ```yaml
@@ -55,7 +55,7 @@ metadata:
 spec:
   containers:
   - name: pelican-app
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sleep", "3600"]
     envFrom:
     - secretRef:

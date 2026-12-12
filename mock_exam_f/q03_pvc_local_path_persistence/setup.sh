@@ -4,7 +4,7 @@
 set -euo pipefail
 
 # 0) 동적 프로비저너: local-path provisioner (StorageClass local-path). 이미 있으면 그대로 넘어간다
-kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.31/deploy/local-path-storage.yaml
+kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.38/deploy/local-path-storage.yaml
 kubectl -n local-path-storage rollout status deploy local-path-provisioner --timeout=180s
 
 # 1) 이전 실습 흔적 정리 (namespace 를 지우면 PVC 가 지워지고, reclaimPolicy Delete 라 PV 도 정리된다)

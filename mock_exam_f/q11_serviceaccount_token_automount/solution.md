@@ -11,7 +11,7 @@
 > 1. Create a ServiceAccount `deployer` in namespace `indus`.
 > 2. Request a token for ServiceAccount `deployer` that is valid for `2h` and write only the token
 >    to `/opt/course/f11/token.txt`.
-> 3. Create a Pod `runner` in namespace `indus` (image `busybox:1.36`, command `sleep 3600`) that
+> 3. Create a Pod `runner` in namespace `indus` (image `busybox:1.37`, command `sleep 3600`) that
 >    runs as ServiceAccount `deployer` but does not get an API token mounted automatically. Configure
 >    this on the Pod, not on the ServiceAccount.
 
@@ -21,7 +21,7 @@ CI 작업이 `indus` 네임스페이스에서 쓸 자기 신원이 필요하다.
 
 1. `indus` 네임스페이스에 ServiceAccount `deployer` 를 만든다.
 2. ServiceAccount `deployer` 의 토큰을 `2h` 유효하게 발급받아, 토큰만 `/opt/course/f11/token.txt` 에 적는다.
-3. `indus` 네임스페이스에 Pod `runner`(이미지 `busybox:1.36`, 명령 `sleep 3600`)를 만든다. ServiceAccount
+3. `indus` 네임스페이스에 Pod `runner`(이미지 `busybox:1.37`, 명령 `sleep 3600`)를 만든다. ServiceAccount
    `deployer` 로 실행되지만 API 토큰이 자동으로 마운트되지 않게 한다. 이 설정은 ServiceAccount 가 아니라
    Pod 에 한다.
 
@@ -47,7 +47,7 @@ API 서버가 최대 기한을 더 짧게 제한하면 그 값으로 줄어들 �
 **3) automount 끈 Pod**
 
 ```bash
-kubectl -n indus run runner --image=busybox:1.36 --dry-run=client -o yaml \
+kubectl -n indus run runner --image=busybox:1.37 --dry-run=client -o yaml \
   --command -- sleep 3600 > /tmp/runner.yaml
 ```
 
@@ -66,7 +66,7 @@ spec:
   automountServiceAccountToken: false
   containers:
   - name: runner
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sleep", "3600"]
 ```
 
