@@ -23,7 +23,7 @@
 >    `/opt/course/c01/c01-web-oci.tar`.
 > 5. In namespace `oak`, create ConfigMap `web-conf` from the file
 >    `/opt/course/c01/build/default.conf` (key `default.conf`) and Pod `web` with image
->    `nginx:1.27-alpine` that mounts this ConfigMap so nginx in the Pod returns the same response on
+>    `nginx:1.30-alpine` that mounts this ConfigMap so nginx in the Pod returns the same response on
 >    port `8080` as the local container did.
 
 **해석**
@@ -42,7 +42,7 @@
    `/opt/course/c01/version.txt` 에, 이미지의 모든 라벨을 JSON 으로 `/opt/course/c01/labels.json` 에 쓴다.
 4. 컨테이너를 멈추고 지운 뒤, 이미지를 **OCI 아카이브**로 `/opt/course/c01/c01-web-oci.tar` 에 저장한다.
 5. namespace `oak` 에 파일 `/opt/course/c01/build/default.conf` 로 ConfigMap `web-conf`(키 `default.conf`)
-   를 만들고, 이미지 `nginx:1.27-alpine` 의 Pod `web` 이 이 ConfigMap 을 마운트해 로컬 컨테이너와 같은
+   를 만들고, 이미지 `nginx:1.30-alpine` 의 Pod `web` 이 이 ConfigMap 을 마운트해 로컬 컨테이너와 같은
    응답을 포트 `8080` 에서 돌려주게 한다.
 
 ## 모범 풀이
@@ -52,7 +52,7 @@
 ```bash
 cd /opt/course/c01/build
 cat Dockerfile
-# FROM docker.io/library/nginx:1.27-alpine
+# FROM docker.io/library/nginx:1.30-alpine
 # COPY default.conf /etc/nginx/conf.d/default.conf
 # EXPOSE 8080
 
@@ -72,7 +72,7 @@ podman images localhost/c01-web
 docker format` 경고를 내고 버립니다(`--format docker` 로 빌드해야 남습니다). 어차피 쿠버네티스는 이미지의
 HEALTHCHECK 를 쓰지 않고 probe 를 씁니다.
 
-`FROM` 에 `docker.io/library/` 를 붙여 둔 것도 함정 회피입니다. podman 은 짧은 이름(`nginx:1.27-alpine`)을
+`FROM` 에 `docker.io/library/` 를 붙여 둔 것도 함정 회피입니다. podman 은 짧은 이름(`nginx:1.30-alpine`)을
 `/etc/containers/registries.conf` 의 short-name 규칙으로 풀기 때문에, 설정에 따라 레지스트리를 묻거나
 실패합니다.
 
@@ -117,7 +117,7 @@ OCI 레이아웃 파일도 함께 들어 있습니다).
 ```bash
 kubectl create ns oak --dry-run=client -o yaml | kubectl apply -f -    # setup 이 이미 만들었다
 kubectl -n oak create configmap web-conf --from-file=/opt/course/c01/build/default.conf
-kubectl -n oak run web --image=nginx:1.27-alpine --port=8080 --dry-run=client -o yaml > /tmp/web.yaml
+kubectl -n oak run web --image=nginx:1.30-alpine --port=8080 --dry-run=client -o yaml > /tmp/web.yaml
 ```
 
 `/tmp/web.yaml` 에 볼륨을 넣습니다.
@@ -133,7 +133,7 @@ metadata:
 spec:
   containers:
   - name: web
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     ports:
     - containerPort: 8080
     volumeMounts:

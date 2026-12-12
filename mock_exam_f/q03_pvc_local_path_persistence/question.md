@@ -38,7 +38,7 @@ that outlives the Pod.
 
 1. Create a PersistentVolumeClaim `notes-pvc` in namespace `nile` with `storageClassName: local-path`,
    access mode `ReadWriteOnce` and a storage request of `100Mi`.
-2. Create a Pod `writer` in namespace `nile` (image `busybox:1.36`, command `sleep 3600`) that mounts
+2. Create a Pod `writer` in namespace `nile` (image `busybox:1.37`, command `sleep 3600`) that mounts
    the claim at `/data`. Save the Pod manifest to `/opt/course/f03/writer.yaml`.
 3. Write the text `persisted-f03` to `/data/note.txt` inside the Pod. Then delete the Pod, create it
    again from `/opt/course/f03/writer.yaml`, and write the output of `cat /data/note.txt` from the

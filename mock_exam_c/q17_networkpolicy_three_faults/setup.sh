@@ -52,7 +52,7 @@ metadata:
 spec:
   containers:
   - name: shell
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "while true; do sleep 3600; done"]
 ---
 apiVersion: v1
@@ -66,7 +66,7 @@ metadata:
 spec:
   containers:
   - name: shell
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "while true; do sleep 3600; done"]
 YAML
 kubectl -n cypress wait --for=condition=Ready pod/api pod/frontend pod/intruder --timeout=90s

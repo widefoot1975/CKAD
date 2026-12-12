@@ -21,10 +21,10 @@ kubectl -n kube-system rollout status deploy metrics-server --timeout=180s
 kubectl create ns magpie
 for spec in worker-1:100m worker-2:400m; do
   name=${spec%%:*}; cpu=${spec##*:}
-  kubectl -n magpie run "$name" --image=busybox:1.36 --labels=app=worker \
-    --overrides="{\"spec\":{\"containers\":[{\"name\":\"$name\",\"image\":\"busybox:1.36\",\"command\":[\"sh\",\"-c\",\"while true; do :; done\"],\"resources\":{\"requests\":{\"cpu\":\"50m\"},\"limits\":{\"cpu\":\"$cpu\"}}}]}}"
+  kubectl -n magpie run "$name" --image=busybox:1.37 --labels=app=worker \
+    --overrides="{\"spec\":{\"containers\":[{\"name\":\"$name\",\"image\":\"busybox:1.37\",\"command\":[\"sh\",\"-c\",\"while true; do :; done\"],\"resources\":{\"requests\":{\"cpu\":\"50m\"},\"limits\":{\"cpu\":\"$cpu\"}}}]}}"
 done
-kubectl -n magpie run worker-3 --image=busybox:1.36 --labels=app=worker -- sleep 86400
+kubectl -n magpie run worker-3 --image=busybox:1.37 --labels=app=worker -- sleep 86400
 kubectl -n magpie wait pod --all --for=condition=Ready --timeout=120s
 
 # 3) 답안 디렉터리

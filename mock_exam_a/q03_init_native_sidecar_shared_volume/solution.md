@@ -67,13 +67,13 @@ spec:
     emptyDir: {}
   initContainers:
   - name: prepare                       # 1) 첫 번째로 이동
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "echo mode=production > /work/app.conf; echo prepared"]
     volumeMounts:
     - name: config
       mountPath: /work                  # 명령이 쓰는 디렉터리에 볼륨을 붙인다
   - name: log-tailer                    # 2) 두 번째 + restartPolicy: Always
-    image: busybox:1.36
+    image: busybox:1.37
     restartPolicy: Always               # ← 네이티브 사이드카
     command: ["sh", "-c", "touch /var/log/app/app.log; tail -n +1 -F /var/log/app/app.log"]
     volumeMounts:
@@ -81,7 +81,7 @@ spec:
       mountPath: /var/log/app           # 3) app 과 같은 경로
   containers:
   - name: app
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "while true; do echo \"$(date +%T) $(cat /etc/app/app.conf)\" >> /var/log/app/app.log; sleep 5; done"]
     volumeMounts:
     - name: config

@@ -11,7 +11,7 @@
 >
 > 1. Create a PersistentVolumeClaim `notes-pvc` in namespace `nile` with `storageClassName: local-path`,
 >    access mode `ReadWriteOnce` and a storage request of `100Mi`.
-> 2. Create a Pod `writer` in namespace `nile` (image `busybox:1.36`, command `sleep 3600`) that mounts
+> 2. Create a Pod `writer` in namespace `nile` (image `busybox:1.37`, command `sleep 3600`) that mounts
 >    the claim at `/data`. Save the Pod manifest to `/opt/course/f03/writer.yaml`.
 > 3. Write the text `persisted-f03` to `/data/note.txt` inside the Pod. Then delete the Pod, create it
 >    again from `/opt/course/f03/writer.yaml`, and write the output of `cat /data/note.txt` from the
@@ -23,7 +23,7 @@
 
 1. `nile` 네임스페이스에 `storageClassName: local-path`, 접근 모드 `ReadWriteOnce`, 저장 용량 요청
    `100Mi` 인 PersistentVolumeClaim `notes-pvc` 를 만든다.
-2. 이 클레임을 `/data` 에 마운트하는 Pod `writer` (이미지 `busybox:1.36`, 명령 `sleep 3600`)를 `nile` 에
+2. 이 클레임을 `/data` 에 마운트하는 Pod `writer` (이미지 `busybox:1.37`, 명령 `sleep 3600`)를 `nile` 에
    만든다. Pod 매니페스트는 `/opt/course/f03/writer.yaml` 로 저장한다.
 3. Pod 안에서 `/data/note.txt` 에 `persisted-f03` 을 쓴다. 그다음 Pod 를 지우고
    `/opt/course/f03/writer.yaml` 로 다시 만든 뒤, 새 Pod 에서 `cat /data/note.txt` 한 출력을
@@ -58,7 +58,7 @@ kubectl -n nile get pvc notes-pvc
 **2) Pod 매니페스트**
 
 ```bash
-kubectl -n nile run writer --image=busybox:1.36 --dry-run=client -o yaml \
+kubectl -n nile run writer --image=busybox:1.37 --dry-run=client -o yaml \
   --command -- sleep 3600 > /opt/course/f03/writer.yaml
 ```
 
@@ -76,7 +76,7 @@ metadata:
 spec:
   containers:
   - name: writer
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sleep", "3600"]
     volumeMounts:
     - name: notes

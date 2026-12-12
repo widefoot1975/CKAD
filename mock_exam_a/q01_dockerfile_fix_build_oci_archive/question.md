@@ -29,7 +29,7 @@ bash cleanup.sh    # 실습 후 정리
 ```
 
 설정 직후 `/opt/course/a01/build/` 에 고장 난 `Dockerfile` 과 `src/app.py` 가 있고, `localhost/orders-api` 이미지와 컨테이너 `orders-api-a01` 은 없다.
-호스트에 `podman`(또는 `docker`)이 있어야 하고, 베이스 이미지 `python:3.12-alpine` 을 받을 인터넷 연결이 필요하다. 쿠버네티스 리소스는 쓰지 않는다.
+호스트에 `podman`(또는 `docker`)이 있어야 하고, 베이스 이미지 `python:3.14-alpine` 을 받을 인터넷 연결이 필요하다. 쿠버네티스 리소스는 쓰지 않는다.
 
 ## Task
 

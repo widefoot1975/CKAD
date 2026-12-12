@@ -35,7 +35,7 @@ bash cleanup.sh    # 실습 후 정리
 Namespace `pearl` contains Secret `db-creds` with the keys `username`, `password` and `host`.
 A client pod must see only the password, as a file that only its owner can read.
 
-1. Create a pod named `db-client` in namespace `pearl` with image `busybox:1.36` and command
+1. Create a pod named `db-client` in namespace `pearl` with image `busybox:1.37` and command
    `sleep 3600`.
 2. Mount Secret `db-creds` into the pod at `/etc/db` so that only key `password` appears, as the
    file `/etc/db/pass.txt`, with file mode `0400`. The mount must be read-only.

@@ -12,7 +12,7 @@
 >    of Deployment `dove-api` and forwards port `80` to container port `8080`.
 > 2. Using the EndpointSlice API, confirm that the Service has two ready endpoints and write their
 >    Pod IP addresses (separated by spaces) to `/opt/course/d15/endpoints.txt`.
-> 3. Create a Pod named `dove-client` (image `curlimages/curl:8.10.1`) in namespace `dove` that keeps
+> 3. Create a Pod named `dove-client` (image `curlimages/curl:8.24.0`) in namespace `dove` that keeps
 >    running with `sleep 3600`. From it, request `http://dove-api` and write the response to
 >    `/opt/course/d15/response.txt`.
 
@@ -24,7 +24,7 @@
    포트 `80` 을 컨테이너 포트 `8080` 으로 넘긴다.
 2. EndpointSlice API 로 Service 에 Ready 엔드포인트가 두 개 있는지 확인하고, 그 파드 IP 들을 공백으로 구분해
    `/opt/course/d15/endpoints.txt` 에 적는다.
-3. `dove` 네임스페이스에 `sleep 3600` 으로 계속 도는 Pod `dove-client`(이미지 `curlimages/curl:8.10.1`)를 만든다.
+3. `dove` 네임스페이스에 `sleep 3600` 으로 계속 도는 Pod `dove-client`(이미지 `curlimages/curl:8.24.0`)를 만든다.
    그 파드에서 `http://dove-api` 로 요청을 보내 응답을 `/opt/course/d15/response.txt` 에 적는다.
 
 ## 모범 풀이
@@ -65,7 +65,7 @@ Endpoints API(`kubectl get ep`)는 1.33 부터 deprecated 이고 경고가 나�
 **3) 클라이언트 파드에서 요청**
 
 ```bash
-kubectl -n dove run dove-client --image=curlimages/curl:8.10.1 --command -- sleep 3600
+kubectl -n dove run dove-client --image=curlimages/curl:8.24.0 --command -- sleep 3600
 kubectl -n dove wait pod dove-client --for=condition=Ready --timeout=60s
 kubectl -n dove exec dove-client -- curl -s http://dove-api > /opt/course/d15/response.txt
 cat /opt/course/d15/response.txt       # dove-api

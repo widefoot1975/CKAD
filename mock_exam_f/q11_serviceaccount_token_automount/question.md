@@ -37,7 +37,7 @@ A CI job needs its own identity in namespace `indus`.
 1. Create a ServiceAccount `deployer` in namespace `indus`.
 2. Request a token for ServiceAccount `deployer` that is valid for `2h` and write only the token
    to `/opt/course/f11/token.txt`.
-3. Create a Pod `runner` in namespace `indus` (image `busybox:1.36`, command `sleep 3600`) that
+3. Create a Pod `runner` in namespace `indus` (image `busybox:1.37`, command `sleep 3600`) that
    runs as ServiceAccount `deployer` but does not get an API token mounted automatically. Configure
    this on the Pod, not on the ServiceAccount.
 

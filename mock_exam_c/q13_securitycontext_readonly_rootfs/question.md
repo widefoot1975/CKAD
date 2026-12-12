@@ -28,7 +28,7 @@ bash setup.sh      # 환경 만들기
 bash cleanup.sh    # 실습 후 정리
 ```
 
-설정 직후 `poplar` 의 Pod `secure-web`(컨테이너 `web` = `nginxinc/nginx-unprivileged:1.27-alpine`, `helper` = `busybox:1.36`)은 `web` 이 `readOnlyRootFilesystem: true` 때문에 기동하지 못해 `CrashLoopBackOff` 이다. 매니페스트는 `/opt/course/c13/secure-web.yaml` 에 있다.
+설정 직후 `poplar` 의 Pod `secure-web`(컨테이너 `web` = `nginxinc/nginx-unprivileged:1.30-alpine`, `helper` = `busybox:1.37`)은 `web` 이 `readOnlyRootFilesystem: true` 때문에 기동하지 못해 `CrashLoopBackOff` 이다. 매니페스트는 `/opt/course/c13/secure-web.yaml` 에 있다.
 pod 수준 securityContext 는 `runAsUser: 1000`, `runAsGroup: 3000`, `runAsNonRoot: true` 이다.
 
 ## Task

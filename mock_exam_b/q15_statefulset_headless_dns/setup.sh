@@ -48,7 +48,7 @@ spec:
     spec:
       containers:
       - name: redis
-        image: redis:7.4-alpine
+        image: redis:8.12-alpine
         ports:
         - name: redis
           containerPort: 6379
@@ -58,5 +58,5 @@ kubectl -n triton rollout status sts kvstore --timeout=240s
 
 # 3) 시작 상태 확인: 파드 3개 Running, 파드별 DNS 는 실패
 kubectl -n triton get sts,pod,svc
-kubectl -n triton run b15-probe --image=busybox:1.36 --restart=Never --rm -i -- \
+kubectl -n triton run b15-probe --image=busybox:1.37 --restart=Never --rm -i -- \
   nslookup kvstore-0.kvstore.triton.svc.cluster.local || echo "kvstore-0.kvstore 조회 실패 (정상: 고장 난 상태)"

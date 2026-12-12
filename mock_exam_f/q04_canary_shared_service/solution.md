@@ -17,7 +17,7 @@
 > 2. Do not modify Service `shop` or Deployment `shop-stable`. Confirm that the EndpointSlice of
 >    Service `shop` now lists `5` ready endpoints, and write that number to
 >    `/opt/course/f04/endpoints.txt`.
-> 3. From a temporary Pod using image `curlimages/curl:8.10.1`, send 20 requests to
+> 3. From a temporary Pod using image `curlimages/curl:8.24.0`, send 20 requests to
 >    `http://shop.danube` and write the responses, one per line, to `/opt/course/f04/responses.txt`.
 
 **해석**
@@ -30,7 +30,7 @@
    `-text=canary`). `shop-canary` 의 selector 는 stable Pod 와 맞으면 안 된다.
 2. Service `shop` 과 Deployment `shop-stable` 은 바꾸지 않는다. Service `shop` 의 EndpointSlice 에 ready
    endpoint 가 `5` 개인지 확인하고 그 숫자를 `/opt/course/f04/endpoints.txt` 에 적는다.
-3. 이미지 `curlimages/curl:8.10.1` 로 임시 Pod 를 띄워 `http://shop.danube` 로 요청 20번을 보내고, 응답을
+3. 이미지 `curlimages/curl:8.24.0` 로 임시 Pod 를 띄워 `http://shop.danube` 로 요청 20번을 보내고, 응답을
    한 줄에 하나씩 `/opt/course/f04/responses.txt` 에 적는다.
 
 ## 모범 풀이
@@ -98,7 +98,7 @@ echo 5 > /opt/course/f04/endpoints.txt
 **3) 트래픽 비율 확인**
 
 ```bash
-kubectl -n danube run tmp --rm -i --restart=Never --image=curlimages/curl:8.10.1 -- \
+kubectl -n danube run tmp --rm -i --restart=Never --image=curlimages/curl:8.24.0 -- \
   sh -c 'for i in $(seq 1 20); do curl -s http://shop.danube; done' \
   | grep -E '^(stable|canary)$' > /opt/course/f04/responses.txt
 sort /opt/course/f04/responses.txt | uniq -c

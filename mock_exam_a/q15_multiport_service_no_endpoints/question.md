@@ -46,7 +46,7 @@ endpoints.
 4. Confirm with the EndpointSlice of the Service that it lists 2 ready endpoints with both
    ports. Save that EndpointSlice output (`kubectl get endpointslice ...`) to
    `/opt/course/a15/endpointslice.txt`.
-5. From a Pod with image `curlimages/curl:8.10.1` in namespace `omicron`, request
+5. From a Pod with image `curlimages/curl:8.24.0` in namespace `omicron`, request
    `http://metrics-app/` and `http://metrics-app:9090/metrics` and write the two HTTP status
    codes to `/opt/course/a15/curl.txt` as `web=<code>` and `metrics=<code>` on separate lines.
 

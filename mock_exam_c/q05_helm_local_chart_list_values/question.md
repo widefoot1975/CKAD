@@ -29,7 +29,7 @@ bash cleanup.sh    # 실습 후 정리
 ```
 
 설정 직후 `/opt/course/c05/inventory/` 에 의존성 없는 로컬 차트 `inventory`(Deployment + Service)가 있다. namespace `cedar` 와 릴리스 `inventory` 는 아직 없다.
-차트 저장소를 쓰지 않으므로 인터넷 연결 없이 풀 수 있다(이미지 `nginx:1.27-alpine` 만 받으면 된다). `helm` 이 필요하다.
+차트 저장소를 쓰지 않으므로 인터넷 연결 없이 풀 수 있다(이미지 `nginx:1.30-alpine` 만 받으면 된다). `helm` 이 필요하다.
 
 ## Task
 

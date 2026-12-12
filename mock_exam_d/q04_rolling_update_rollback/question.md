@@ -28,7 +28,7 @@ bash setup.sh      # 환경 만들기
 bash cleanup.sh    # 실습 후 정리
 ```
 
-설정 직후 namespace `heron` 에 Deployment `heron-api`(replicas 4, 컨테이너 `api`, 이미지 `nginx:1.27-alpine`, 기본 롤링 업데이트 전략)가 Ready 상태로 있고 rollout 리비전은 1개다. `/opt/course/d04/` 는 비어 있다.
+설정 직후 namespace `heron` 에 Deployment `heron-api`(replicas 4, 컨테이너 `api`, 이미지 `nginx:1.30-alpine`, 기본 롤링 업데이트 전략)가 Ready 상태로 있고 rollout 리비전은 1개다. `/opt/course/d04/` 는 비어 있다.
 
 ## Task
 
@@ -41,7 +41,7 @@ desired number of ready Pods.
 3. Write the output of `kubectl rollout history` for `heron-api` to
    `/opt/course/d04/history.txt`. It must list two revisions.
 4. The new image turned out to be wrong. Roll `heron-api` back to the previous revision and make
-   sure all 4 Pods run `nginx:1.27-alpine` again.
+   sure all 4 Pods run `nginx:1.30-alpine` again.
 
 ## My attempt
 

@@ -14,7 +14,7 @@
 >    `version=green`. Do not modify either Deployment.
 > 2. Confirm with the Service's EndpointSlice that its endpoints are now exactly the IPs of the
 >    `web-green` pods, and write those endpoint IPs, one per line, to `/opt/course/e04/endpoints.txt`.
-> 3. From a temporary pod using image `curlimages/curl:8.10.1`, request `http://web` and write the
+> 3. From a temporary pod using image `curlimages/curl:8.24.0`, request `http://web` and write the
 >    response body to `/opt/course/e04/response.txt` (it must contain `green`).
 > 4. Scale Deployment `web-blue` to `0` replicas so that only green keeps running.
 
@@ -28,7 +28,7 @@
    수정하지 않는다.
 2. Service 의 EndpointSlice 로 엔드포인트가 이제 정확히 `web-green` 파드들의 IP 인지 확인하고, 그
    엔드포인트 IP 를 한 줄에 하나씩 `/opt/course/e04/endpoints.txt` 에 쓴다.
-3. 이미지 `curlimages/curl:8.10.1` 을 쓰는 임시 파드에서 `http://web` 을 요청하고 응답 본문을
+3. 이미지 `curlimages/curl:8.24.0` 을 쓰는 임시 파드에서 `http://web` 을 요청하고 응답 본문을
    `/opt/course/e04/response.txt` 에 쓴다(`green` 이 들어 있어야 한다).
 4. green 만 남도록 Deployment `web-blue` 를 `0` 레플리카로 줄인다.
 
@@ -74,7 +74,7 @@ kubectl -n topaz get endpointslice -l kubernetes.io/service-name=web \
 **3) 클러스터 안에서 요청합니다**
 
 ```bash
-kubectl -n topaz run tmp --rm -i --restart=Never --image=curlimages/curl:8.10.1 \
+kubectl -n topaz run tmp --rm -i --restart=Never --image=curlimages/curl:8.24.0 \
   -- curl -s http://web > /opt/course/e04/response.txt
 cat /opt/course/e04/response.txt
 # green

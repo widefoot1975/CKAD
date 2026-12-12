@@ -41,7 +41,7 @@ traffic to blue. Perform a blue/green switch.
    `version=green`. Do not modify either Deployment.
 2. Confirm with the Service's EndpointSlice that its endpoints are now exactly the IPs of the
    `web-green` pods, and write those endpoint IPs, one per line, to `/opt/course/e04/endpoints.txt`.
-3. From a temporary pod using image `curlimages/curl:8.10.1`, request `http://web` and write the
+3. From a temporary pod using image `curlimages/curl:8.24.0`, request `http://web` and write the
    response body to `/opt/course/e04/response.txt` (it must contain `green`).
 4. Scale Deployment `web-blue` to `0` replicas so that only green keeps running.
 

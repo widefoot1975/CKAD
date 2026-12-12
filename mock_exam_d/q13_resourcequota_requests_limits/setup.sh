@@ -39,7 +39,7 @@ metadata:
 spec:
   containers:
   - name: base
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "sleep 86400"]
     resources:
       requests:
@@ -62,7 +62,7 @@ metadata:
 spec:
   containers:
   - name: app
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "sleep 3600"]
 YAML
 

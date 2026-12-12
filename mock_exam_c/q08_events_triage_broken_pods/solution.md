@@ -15,7 +15,7 @@
 >    `<pod> <reason>` to `/opt/course/c08/reasons.txt`, where `<reason>` is the current `waiting`
 >    reason of the Pod's container taken from the Pod status.
 > 3. Repair the Pods:
->    - `catalog` must run image `nginx:1.27-alpine`.
+>    - `catalog` must run image `nginx:1.30-alpine`.
 >    - `payments` must start **without modifying the Pod**: create what it is missing, a Secret
 >      with the key `password` and the value `pay-c08`.
 >    - `reports` must run `sleep 3600` with its current image.
@@ -31,7 +31,7 @@ namespace `elm` 의 Pod 세 개(`catalog`, `payments`, `reports`)가 각기 다�
 2. 아무것도 바꾸기 전에 파드마다 한 줄씩, 파드 이름순으로 `<pod> <reason>` 을 `/opt/course/c08/reasons.txt` 에 쓴다.
    `<reason>` 은 파드 status 에서 가져온, 그 파드 컨테이너의 현재 `waiting` reason 이다.
 3. 파드를 고친다.
-   - `catalog` 는 이미지 `nginx:1.27-alpine` 으로 돌아야 한다.
+   - `catalog` 는 이미지 `nginx:1.30-alpine` 으로 돌아야 한다.
    - `payments` 는 **파드를 수정하지 않고** 시작해야 한다. 없는 것을 만든다 — 키 `password`, 값 `pay-c08` 인 Secret.
    - `reports` 는 현재 이미지 그대로 `sleep 3600` 을 실행해야 한다.
 4. 세 파드가 모두 `Running` 이 되면 `kubectl -n elm get pods` 출력을 `/opt/course/c08/pods-after.txt` 에 저장한다.
@@ -43,7 +43,7 @@ namespace `elm` 의 Pod 세 개(`catalog`, `payments`, `reports`)가 각기 다�
 ```bash
 kubectl -n elm events --types=Warning | tee /opt/course/c08/events.txt
 # LAST SEEN   TYPE      REASON    OBJECT             MESSAGE
-# 60s         Warning   Failed    Pod/catalog        Failed to pull image "nginx:1.27-alpnie": ... not found
+# 60s         Warning   Failed    Pod/catalog        Failed to pull image "nginx:1.30-alpnie": ... not found
 # 58s         Warning   Failed    Pod/payments       Error: secret "payments-db" not found
 # 40s         Warning   BackOff   Pod/reports        Back-off restarting failed container app ...
 # 같은 결과 (구형 방식)
@@ -82,7 +82,7 @@ kubectl -n elm get pod reports -o jsonpath='{.status.containerStatuses[0].lastSt
 
 ```bash
 # catalog: 이미지는 Pod 에서 바꿀 수 있는 몇 안 되는 필드다
-kubectl -n elm set image pod/catalog web=nginx:1.27-alpine
+kubectl -n elm set image pod/catalog web=nginx:1.30-alpine
 
 # payments: 파드는 그대로, 빠진 Secret 만 만든다. kubelet 이 재시도하며 스스로 시작한다
 kubectl -n elm create secret generic payments-db --from-literal=password=pay-c08
@@ -136,7 +136,7 @@ cat /opt/course/c08/reasons.txt
 # payments CreateContainerConfigError
 # reports CrashLoopBackOff
 grep -c Warning /opt/course/c08/events.txt          # 1 이상
-kubectl -n elm get pod catalog -o jsonpath='{.spec.containers[0].image}{"\n"}'   # nginx:1.27-alpine
+kubectl -n elm get pod catalog -o jsonpath='{.spec.containers[0].image}{"\n"}'   # nginx:1.30-alpine
 kubectl -n elm get pod reports -o jsonpath='{.spec.containers[0].command}{"\n"}' # ["sh","-c","sleep 3600"]
 kubectl -n elm exec payments -- printenv DB_PASSWORD                             # pay-c08
 grep -c Running /opt/course/c08/pods-after.txt      # 3

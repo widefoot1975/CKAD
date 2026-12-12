@@ -10,9 +10,9 @@ rm -rf /opt/course/d17
 
 # 1) namespace, backend 파드 + Service, frontend 파드 (role=client — 정책이 원하는 값과 다르다)
 kubectl create ns osprey
-kubectl -n osprey run backend --image=nginx:1.27-alpine --labels=app=backend --port=80
+kubectl -n osprey run backend --image=nginx:1.30-alpine --labels=app=backend --port=80
 kubectl -n osprey expose pod backend --name=backend --port=80 --target-port=80
-kubectl -n osprey run frontend --image=busybox:1.36 --labels=app=frontend,role=client -- sleep 86400
+kubectl -n osprey run frontend --image=busybox:1.37 --labels=app=frontend,role=client -- sleep 86400
 kubectl -n osprey wait pod backend frontend --for=condition=Ready --timeout=120s
 
 # 2) NetworkPolicy 4개: 전체 차단, DNS 허용, backend 로 들어오는 것, api-client 에서 나가는 것

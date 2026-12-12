@@ -36,7 +36,7 @@ in-place resize 는 v1.35 에서 GA 이므로 `kubectl` 과 클러스터가 v1.3
 A trading component must get more CPU during market hours without being restarted, while a
 memory change may restart its container.
 
-1. Create Pod `trader` in namespace `io` with one container `app`, image `nginx:1.27-alpine`,
+1. Create Pod `trader` in namespace `io` with one container `app`, image `nginx:1.30-alpine`,
    requests `cpu: 100m, memory: 64Mi` and limits `cpu: 200m, memory: 128Mi`. Configure the
    container so that a CPU change does not restart it and a memory change restarts it.
 2. Without deleting or recreating the Pod, change the CPU to request `300m` and limit `500m`. Write

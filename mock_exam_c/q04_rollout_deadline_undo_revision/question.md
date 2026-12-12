@@ -28,7 +28,7 @@ bash setup.sh      # 환경 만들기
 bash cleanup.sh    # 실습 후 정리
 ```
 
-설정 직후 `birch` 의 Deployment `shop`(replicas 3, 컨테이너 `web`)은 리비전 2개를 가진다. 리비전 1 은 `nginx:1.27-alpine`, 현재 리비전 2 는 `httpd:2.4-alpine` 이고 둘 다 change-cause 가 기록되어 있다.
+설정 직후 `birch` 의 Deployment `shop`(replicas 3, 컨테이너 `web`)은 리비전 2개를 가진다. 리비전 1 은 `nginx:1.30-alpine`, 현재 리비전 2 는 `httpd:2.4-alpine` 이고 둘 다 change-cause 가 기록되어 있다.
 `minReadySeconds` 와 `progressDeadlineSeconds` 는 기본값(0, 600)이다.
 
 ## Task
@@ -38,14 +38,14 @@ rollout guards. The release is expected to fail and must be detected and reverte
 
 1. Configure `shop` so that a new Pod only counts as available after it has been ready for `10`
    seconds, and a rollout that makes no progress for `30` seconds is reported as failed.
-2. Update container `web` to image `nginx:1.27-alpine-c04` (this tag does not exist) and record the
+2. Update container `web` to image `nginx:1.30-alpine-c04` (this tag does not exist) and record the
    change-cause `release c04`.
 3. Wait until the Deployment reports the rollout as failed. Write the `reason` of its `Progressing`
    condition to `/opt/course/c04/condition.txt` and the revision number of this failed rollout to
    `/opt/course/c04/failed-revision.txt`.
-4. Roll back to the revision that runs `nginx:1.27-alpine` (this is not simply the previous
-   revision) and set the change-cause to `rollback to nginx 1.27`. All `3` replicas must be
-   available with image `nginx:1.27-alpine`.
+4. Roll back to the revision that runs `nginx:1.30-alpine` (this is not simply the previous
+   revision) and set the change-cause to `rollback to nginx 1.30`. All `3` replicas must be
+   available with image `nginx:1.30-alpine`.
 5. Save the output of `kubectl rollout history` for `shop` to `/opt/course/c04/history.txt`.
 
 ## My attempt

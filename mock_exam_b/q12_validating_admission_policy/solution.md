@@ -97,12 +97,12 @@ spec:
     spec:
       containers:
       - name: api
-        image: nginx:1.27-alpine
+        image: nginx:1.30-alpine
         resources:
           requests: {cpu: 50m, memory: 64Mi}
           limits: {cpu: 200m, memory: 128Mi}
       - name: metrics
-        image: busybox:1.36
+        image: busybox:1.37
         command: ["sh", "-c", "while true; do sleep 30; done"]
         resources:
           requests: {cpu: 10m, memory: 16Mi}

@@ -24,7 +24,7 @@ metadata:
 spec:
   containers:
   - name: nginx
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     ports:
     - name: http
       containerPort: 80

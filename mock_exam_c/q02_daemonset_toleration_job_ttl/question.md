@@ -42,7 +42,7 @@ once and clean up after itself.
    `node-role.kubernetes.io/control-plane:NoSchedule`. Delete the Deployment.
 2. Write the cluster's node count and the DaemonSet's `desiredNumberScheduled` and `numberReady`
    to `/opt/course/c02/daemonset.txt` in the form `nodes=<n> desired=<n> ready=<n>`.
-3. Create Job `db-migrate` in `pine` with image `busybox:1.36` running
+3. Create Job `db-migrate` in `pine` with image `busybox:1.37` running
    `sh -c 'echo migration start; sleep 5; echo migration done'`, with `backoffLimit: 2`. The Job and
    its Pods must be deleted automatically `120` seconds after the Job finishes.
 4. Before the Job disappears, save its log to `/opt/course/c02/migrate.log` (it must contain

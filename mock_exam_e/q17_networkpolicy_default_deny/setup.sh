@@ -8,10 +8,10 @@ kubectl delete ns zircon --ignore-not-found --wait=true
 
 # 1) namespace, backend 파드와 Service, 클라이언트 파드 두 개 (NetworkPolicy 없음)
 kubectl create ns zircon
-kubectl -n zircon run backend --image=nginx:1.27-alpine --labels=app=backend --port=80
+kubectl -n zircon run backend --image=nginx:1.30-alpine --labels=app=backend --port=80
 kubectl -n zircon expose pod backend --name=backend --port=80 --target-port=80
-kubectl -n zircon run frontend --image=busybox:1.36 --labels=role=frontend -- sleep 1d
-kubectl -n zircon run intruder --image=busybox:1.36 --labels=role=other -- sleep 1d
+kubectl -n zircon run frontend --image=busybox:1.37 --labels=role=frontend -- sleep 1d
+kubectl -n zircon run intruder --image=busybox:1.37 --labels=role=other -- sleep 1d
 kubectl -n zircon wait --for=condition=Ready pod/backend pod/frontend pod/intruder --timeout=120s
 
 # 2) 시작 상태 확인: 정책이 없어서 두 클라이언트 모두 접속된다

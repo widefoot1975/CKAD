@@ -9,7 +9,7 @@
 > The `falcon` team needs a small report task that runs on a fixed schedule in namespace `falcon`.
 >
 > 1. Create a CronJob named `falcon-report` in namespace `falcon` that runs every 5 minutes. Its
->    container is named `report`, uses image `busybox:1.36` and runs
+>    container is named `report`, uses image `busybox:1.37` and runs
 >    `sh -c 'date; echo falcon report done'`.
 > 2. The CronJob must keep at most `2` successful Jobs and at most `4` failed Jobs in its history,
 >    and its Pods must use `restartPolicy: OnFailure`.
@@ -21,7 +21,7 @@
 `falcon` 팀은 `falcon` 네임스페이스에서 정해진 일정으로 도는 작은 리포트 작업이 필요하다.
 
 1. `falcon` 네임스페이스에 5분마다 실행되는 CronJob `falcon-report` 를 만든다. 컨테이너 이름은
-   `report`, 이미지는 `busybox:1.36`, 명령은 `sh -c 'date; echo falcon report done'` 이다.
+   `report`, 이미지는 `busybox:1.37`, 명령은 `sh -c 'date; echo falcon report done'` 이다.
 2. CronJob 은 히스토리에 성공한 Job 을 최대 `2` 개, 실패한 Job 을 최대 `4` 개까지 남겨야 하고, 그 파드는
    `restartPolicy: OnFailure` 를 써야 한다.
 3. 일정을 기다리지 말고 CronJob 으로부터 Job `falcon-report-manual` 을 만들어 완료될 때까지 기다린 뒤,
@@ -33,7 +33,7 @@
 
 ```bash
 export do="--dry-run=client -o yaml"
-kubectl -n falcon create cronjob falcon-report --image=busybox:1.36 \
+kubectl -n falcon create cronjob falcon-report --image=busybox:1.37 \
   --schedule='*/5 * * * *' $do -- sh -c 'date; echo falcon report done' > cj.yaml
 ```
 
@@ -60,7 +60,7 @@ spec:
           restartPolicy: OnFailure
           containers:
           - name: report                 # falcon-report → report
-            image: busybox:1.36
+            image: busybox:1.37
             command: ["sh", "-c", "date; echo falcon report done"]
 ```
 

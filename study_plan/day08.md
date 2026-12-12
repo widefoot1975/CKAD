@@ -33,7 +33,7 @@
 kubectl expose deploy web --port=80 --target-port=8080 --name=web-svc
 kubectl get endpointslice -n ns -l kubernetes.io/service-name=web-svc
 kubectl create ingress web --class=nginx --rule='shop.example.com/api*=api:80' $do
-kubectl run tmp --rm -it --image=curlimages/curl:8.10.1 --restart=Never -- curl -s web-svc.ns:80
+kubectl run tmp --rm -it --image=curlimages/curl:8.24.0 --restart=Never -- curl -s web-svc.ns:80
 ```
 
 - Endpoints 는 v1.33 부터 deprecated 입니다. 확인은 EndpointSlice 로 합니다.

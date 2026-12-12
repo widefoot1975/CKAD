@@ -39,7 +39,7 @@ Clients in namespace `oder` get no answer from Service `catalog`, although the P
    to the Pods of Deployment `catalog`. Do not modify the Deployment or its Pods.
 2. Write the IP addresses listed in the EndpointSlice of Service `catalog`, one per line, to
    `/opt/course/f15/endpoints.txt`.
-3. From a temporary Pod using image `curlimages/curl:8.10.1`, request `http://catalog.oder` and
+3. From a temporary Pod using image `curlimages/curl:8.24.0`, request `http://catalog.oder` and
    write the response body to `/opt/course/f15/response.txt`.
 
 ## My attempt

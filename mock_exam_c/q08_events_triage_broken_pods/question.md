@@ -41,7 +41,7 @@ reason. Diagnose them from the cluster's own signals, record the evidence, then 
    `<pod> <reason>` to `/opt/course/c08/reasons.txt`, where `<reason>` is the current `waiting`
    reason of the Pod's container taken from the Pod status.
 3. Repair the Pods:
-   - `catalog` must run image `nginx:1.27-alpine`.
+   - `catalog` must run image `nginx:1.30-alpine`.
    - `payments` must start **without modifying the Pod**: create what it is missing, a Secret
      with the key `password` and the value `pay-c08`.
    - `reports` must run `sleep 3600` with its current image.

@@ -8,7 +8,7 @@ kubectl delete ns venus --ignore-not-found --wait=true
 rm -rf /opt/course/b03
 
 # 1) local-path provisioner (공용 인프라, 이미 있으면 그대로 둔다)
-kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.31/deploy/local-path-storage.yaml
+kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.38/deploy/local-path-storage.yaml
 kubectl -n local-path-storage rollout status deploy local-path-provisioner --timeout=180s
 
 # 2) 네임스페이스와 답안 디렉터리

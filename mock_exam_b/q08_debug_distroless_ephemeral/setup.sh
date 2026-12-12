@@ -46,5 +46,5 @@ kubectl -n pluto wait pod ledger --for=condition=Ready --timeout=120s
 
 # 3) 시작 상태 확인: 파드는 Running, Service 로는 연결 거부
 kubectl -n pluto get pod,svc
-kubectl -n pluto run b08-probe --image=curlimages/curl:8.10.1 --restart=Never --rm -i \
+kubectl -n pluto run b08-probe --image=curlimages/curl:8.24.0 --restart=Never --rm -i \
   -- -s -m 3 http://ledger/ || echo "Service ledger 접속 실패 (정상: 고장 난 상태)"

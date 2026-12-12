@@ -38,7 +38,7 @@ environment.
 1. Create a ConfigMap named `swallow-config` in namespace `swallow` with two keys: key
    `app.properties` taken from the file `/opt/course/d10/app.properties`, and key `LOG_LEVEL` with
    the literal value `debug`.
-2. Create a Pod named `swallow-app` (image `busybox:1.36`, command `sleep 3600`) that mounts the
+2. Create a Pod named `swallow-app` (image `busybox:1.37`, command `sleep 3600`) that mounts the
    ConfigMap as a volume at `/etc/swallow`, so the file `/etc/swallow/app.properties` exists.
 3. In the same Pod, set the environment variable `LOG_LEVEL` from key `LOG_LEVEL` of the
    ConfigMap.

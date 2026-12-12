@@ -103,7 +103,7 @@ helm uninstall inventory -n cedar --keep-history
 helm list -n cedar                         # 비어 있음 — 기본 list 는 deployed/failed 만 보여 준다
 helm list -n cedar --uninstalled | tee /opt/course/c05/uninstalled.txt
 # NAME       NAMESPACE  REVISION  UPDATED  STATUS       CHART            APP VERSION
-# inventory  cedar      1         ...      uninstalled  inventory-0.3.0  1.27
+# inventory  cedar      1         ...      uninstalled  inventory-0.3.0  1.30
 ```
 
 `--keep-history` 는 쿠버네티스 리소스(Deployment, Service)는 지우되 릴리스 기록 Secret

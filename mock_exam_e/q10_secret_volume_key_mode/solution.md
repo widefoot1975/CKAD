@@ -9,7 +9,7 @@
 > Namespace `pearl` contains Secret `db-creds` with the keys `username`, `password` and `host`.
 > A client pod must see only the password, as a file that only its owner can read.
 >
-> 1. Create a pod named `db-client` in namespace `pearl` with image `busybox:1.36` and command
+> 1. Create a pod named `db-client` in namespace `pearl` with image `busybox:1.37` and command
 >    `sleep 3600`.
 > 2. Mount Secret `db-creds` into the pod at `/etc/db` so that only key `password` appears, as the
 >    file `/etc/db/pass.txt`, with file mode `0400`. The mount must be read-only.
@@ -20,7 +20,7 @@
 `pearl` 네임스페이스에는 키 `username`, `password`, `host` 를 가진 Secret `db-creds` 가 있다. 클라이언트
 파드는 비밀번호만, 그것도 소유자만 읽을 수 있는 파일로 봐야 한다.
 
-1. `pearl` 네임스페이스에 이미지 `busybox:1.36`, 명령 `sleep 3600` 으로 파드 `db-client` 를 만든다.
+1. `pearl` 네임스페이스에 이미지 `busybox:1.37`, 명령 `sleep 3600` 으로 파드 `db-client` 를 만든다.
 2. Secret `db-creds` 를 파드의 `/etc/db` 에 마운트하되, 키 `password` 만 파일 `/etc/db/pass.txt` 로
    나타나게 하고 파일 모드는 `0400` 으로 한다. 마운트는 읽기 전용이어야 한다.
 3. 파드 안에서 실행한 `ls -lL /etc/db` 의 출력을 `/opt/course/e10/files.txt` 에 쓴다.
@@ -31,7 +31,7 @@
 
 ```bash
 export do="--dry-run=client -o yaml"
-kubectl -n pearl run db-client --image=busybox:1.36 $do -- sleep 3600 > /tmp/e10.yaml
+kubectl -n pearl run db-client --image=busybox:1.37 $do -- sleep 3600 > /tmp/e10.yaml
 ```
 
 **2) `items` 로 키 하나만, `defaultMode` 로 권한을**
@@ -45,7 +45,7 @@ metadata:
 spec:
   containers:
   - name: db-client
-    image: busybox:1.36
+    image: busybox:1.37
     args: ["sleep", "3600"]
     volumeMounts:
     - name: creds

@@ -9,7 +9,7 @@
 > Pod `gateway` in namespace `kappa` must read its configuration and one credential from a single
 > directory, and its database password from an environment variable.
 >
-> 1. Create Pod `gateway` in namespace `kappa` with image `busybox:1.36` and command
+> 1. Create Pod `gateway` in namespace `kappa` with image `busybox:1.37` and command
 >    `sleep 86400`.
 > 2. Mount one **projected** volume named `bundle` read-only at `/etc/gateway` that contains
 >    exactly these files and nothing else:
@@ -30,7 +30,7 @@
 
 `kappa` 네임스페이스의 Pod `gateway` 는 설정과 자격 증명 하나를 한 디렉터리에서 읽고, DB 비밀번호는 환경 변수에서 읽어야 한다.
 
-1. `kappa` 에 이미지 `busybox:1.36`, 명령 `sleep 86400` 인 Pod `gateway` 를 만든다.
+1. `kappa` 에 이미지 `busybox:1.37`, 명령 `sleep 86400` 인 Pod `gateway` 를 만든다.
 2. `bundle` 이라는 **projected** 볼륨 하나를 `/etc/gateway` 에 읽기 전용으로 마운트한다. 이 볼륨에는 정확히 다음 파일만 있어야 한다.
    - ConfigMap `gateway-config` 의 키 `gateway.yaml` → `/etc/gateway/config/gateway.yaml`
    - ConfigMap `gateway-config` 의 키 `routes.yaml` → `/etc/gateway/config/routes.yaml`
@@ -47,7 +47,7 @@
 
 ```bash
 alias k=kubectl; export do="--dry-run=client -o yaml"
-k -n kappa run gateway --image=busybox:1.36 $do --command -- sleep 86400 > /tmp/gw.yaml
+k -n kappa run gateway --image=busybox:1.37 $do --command -- sleep 86400 > /tmp/gw.yaml
 ```
 
 ```yaml
@@ -59,7 +59,7 @@ metadata:
 spec:
   containers:
   - name: gateway
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sleep", "86400"]
     env:
     - name: DB_PASSWORD

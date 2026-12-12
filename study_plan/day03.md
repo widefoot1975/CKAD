@@ -33,7 +33,7 @@
 spec:
   initContainers:
   - name: log-tail                # 네이티브 사이드카: 앱보다 먼저 뜨고 끝까지 같이 산다
-    image: busybox:1.36
+    image: busybox:1.37
     restartPolicy: Always
     command: ["sh", "-c", "tail -F /var/log/app/app.log"]
     volumeMounts: [{ name: logs, mountPath: /var/log/app }]

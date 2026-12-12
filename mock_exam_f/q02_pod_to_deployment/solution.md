@@ -40,7 +40,7 @@ k -n amazon get pod web --show-labels
 # web   1/1   Running   0   1m   app=web,tier=frontend
 k -n amazon get pod web -o yaml > /tmp/web-pod.yaml          # 원본 보관 (spec.containers 를 옮길 것)
 
-k -n amazon create deploy web --image=nginx:1.27-alpine --replicas=3 $do \
+k -n amazon create deploy web --image=nginx:1.30-alpine --replicas=3 $do \
   > /opt/course/f02/web-deploy.yaml
 ```
 
@@ -74,7 +74,7 @@ spec:
     spec:
       containers:
       - name: nginx
-        image: nginx:1.27-alpine
+        image: nginx:1.30-alpine
         ports:
         - name: http
           containerPort: 80

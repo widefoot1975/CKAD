@@ -9,7 +9,7 @@
 > Pod `ledger` in namespace `pluto` is `Running`, but requests to Service `ledger` on port `80` are
 > refused. Its image has no shell, so `kubectl exec ... -- sh` does not work.
 >
-> 1. Add an ephemeral container named `dbg` with image `busybox:1.36` to Pod `ledger` that shares the
+> 1. Add an ephemeral container named `dbg` with image `busybox:1.37` to Pod `ledger` that shares the
 >    process namespace of container `app`. Using it, write the full command line of the application
 >    process to `/opt/course/b08/cmdline.txt` and the list of listening TCP sockets to
 >    `/opt/course/b08/listen.txt`.
@@ -17,7 +17,7 @@
 >    `/http-echo -listen=:8080 -text=ledger-ok` instead of its original command. The copy must not
 >    receive traffic from Service `ledger`.
 > 3. Send a request to port `8080` of `ledger-copy`'s Pod IP from a temporary Pod using image
->    `curlimages/curl:8.10.1` and write the response to `/opt/course/b08/copy-test.txt`.
+>    `curlimages/curl:8.24.0` and write the response to `/opt/course/b08/copy-test.txt`.
 > 4. In one line in `/opt/course/b08/cause.txt`, state why Service `ledger` could not reach the
 >    application.
 > 5. Fix Pod `ledger` so that Service `ledger` answers `ledger-ok` on port `80`. Keep the Pod name,
@@ -28,12 +28,12 @@
 `pluto` 네임스페이스의 Pod `ledger` 는 `Running` 이지만 Service `ledger` 의 포트 `80` 으로 보낸 요청이 거부된다.
 이미지에 셸이 없어 `kubectl exec ... -- sh` 는 동작하지 않는다.
 
-1. 컨테이너 `app` 의 프로세스 네임스페이스를 공유하는, 이미지 `busybox:1.36` 의 `dbg` 라는 ephemeral 컨테이너를
+1. 컨테이너 `app` 의 프로세스 네임스페이스를 공유하는, 이미지 `busybox:1.37` 의 `dbg` 라는 ephemeral 컨테이너를
    Pod `ledger` 에 추가한다. 이것으로 애플리케이션 프로세스의 전체 명령줄을 `/opt/course/b08/cmdline.txt` 에,
    LISTEN 중인 TCP 소켓 목록을 `/opt/course/b08/listen.txt` 에 적는다.
 2. `kubectl debug` 로 Pod 의 복사본 `ledger-copy` 를 만들되, 그 안의 컨테이너 `app` 은 원래 명령 대신
    `/http-echo -listen=:8080 -text=ledger-ok` 를 실행하게 한다. 복사본은 Service `ledger` 의 트래픽을 받으면 안 된다.
-3. 이미지 `curlimages/curl:8.10.1` 의 임시 Pod 에서 `ledger-copy` 의 Pod IP 포트 `8080` 으로 요청을 보내고 응답을
+3. 이미지 `curlimages/curl:8.24.0` 의 임시 Pod 에서 `ledger-copy` 의 Pod IP 포트 `8080` 으로 요청을 보내고 응답을
    `/opt/course/b08/copy-test.txt` 에 적는다.
 4. Service `ledger` 가 애플리케이션에 닿지 못한 이유를 `/opt/course/b08/cause.txt` 에 한 줄로 적는다.
 5. Service `ledger` 가 포트 `80` 에서 `ledger-ok` 를 응답하도록 Pod `ledger` 를 고친다. Pod 이름, 레이블, 이미지,
@@ -53,7 +53,7 @@ kubectl get endpointslice -n pluto -l kubernetes.io/service-name=ledger   # 엔�
 **1) ephemeral 컨테이너로 프로세스와 소켓 보기**
 
 ```bash
-kubectl -n pluto debug ledger -c dbg --image=busybox:1.36 --target=app -- sleep 3600
+kubectl -n pluto debug ledger -c dbg --image=busybox:1.37 --target=app -- sleep 3600
 kubectl -n pluto get pod ledger -o jsonpath='{.status.ephemeralContainerStatuses[0].state}{"\n"}'   # running
 
 kubectl -n pluto exec ledger -c dbg -- ps -o pid,user,args
@@ -85,7 +85,7 @@ kubectl -n pluto get pod ledger-copy --show-labels      # LABELS <none>
 
 ```bash
 IP=$(kubectl -n pluto get pod ledger-copy -o jsonpath='{.status.podIP}')
-kubectl -n pluto run curl --image=curlimages/curl:8.10.1 --restart=Never --rm -i \
+kubectl -n pluto run curl --image=curlimages/curl:8.24.0 --restart=Never --rm -i \
   -- -s "http://$IP:8080/" | grep ledger > /opt/course/b08/copy-test.txt
 cat /opt/course/b08/copy-test.txt     # ledger-ok
 ```
@@ -139,14 +139,14 @@ cat /opt/course/b08/copy-test.txt     # ledger-ok
 kubectl -n pluto get pod              # ledger 1/1 Running, ledger-copy 없음
 kubectl -n pluto get pod ledger -o jsonpath='{.metadata.labels} {.spec.containers[0].name} {.spec.containers[0].args}{"\n"}'
 # {"app":"ledger"} app ["-listen=:8080","-text=ledger-ok"]
-kubectl -n pluto run curl --image=curlimages/curl:8.10.1 --restart=Never --rm -i -- -s http://ledger/
+kubectl -n pluto run curl --image=curlimages/curl:8.24.0 --restart=Never --rm -i -- -s http://ledger/
 # ledger-ok
 ```
 
 ## 오답 원인 / 배운 점
 
 - **왜 틀렸나**:
-- **기억할 것**: 셸 없는 컨테이너는 `kubectl debug -it <pod> --image=busybox:1.36 --target=<container>`, 명령을 바꿔 실험할 때는 `--copy-to=<new> --container=<c> -- <cmd>`.
+- **기억할 것**: 셸 없는 컨테이너는 `kubectl debug -it <pod> --image=busybox:1.37 --target=<container>`, 명령을 바꿔 실험할 때는 `--copy-to=<new> --container=<c> -- <cmd>`.
 - **헷갈리는 지점**: `--target` 을 빼면 다른 컨테이너의 프로세스가 보이지 않습니다. 엔드포인트가 있는데 `connection refused` 면 앱이 `127.0.0.1` 에만 바인드했거나 다른 포트를 듣는 경우가 많습니다. ephemeral 컨테이너는 파드 스펙에 영구히 남아 내보낸 YAML 로 재생성할 때 지워야 합니다.
 
 ## 참고 문서

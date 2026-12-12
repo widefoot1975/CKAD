@@ -9,7 +9,7 @@
 > A trading component must get more CPU during market hours without being restarted, while a
 > memory change may restart its container.
 >
-> 1. Create Pod `trader` in namespace `io` with one container `app`, image `nginx:1.27-alpine`,
+> 1. Create Pod `trader` in namespace `io` with one container `app`, image `nginx:1.30-alpine`,
 >    requests `cpu: 100m, memory: 64Mi` and limits `cpu: 200m, memory: 128Mi`. Configure the
 >    container so that a CPU change does not restart it and a memory change restarts it.
 > 2. Without deleting or recreating the Pod, change the CPU to request `300m` and limit `500m`. Write
@@ -24,7 +24,7 @@
 
 트레이딩 컴포넌트는 장중에 재시작 없이 CPU 를 더 받아야 하고, 메모리 변경은 컨테이너를 재시작해도 된다.
 
-1. `io` 네임스페이스에 Pod `trader` 를 만든다. 컨테이너는 `app` 하나, 이미지 `nginx:1.27-alpine`, requests
+1. `io` 네임스페이스에 Pod `trader` 를 만든다. 컨테이너는 `app` 하나, 이미지 `nginx:1.30-alpine`, requests
    `cpu: 100m, memory: 64Mi`, limits `cpu: 200m, memory: 128Mi`. CPU 변경은 컨테이너를 재시작하지 않고
    메모리 변경은 재시작하도록 컨테이너를 설정한다.
 2. Pod 를 지우거나 다시 만들지 않고 CPU 를 request `300m`, limit `500m` 으로 바꾼다. 그 뒤 컨테이너의 재시작
@@ -40,7 +40,7 @@
 **1) resizePolicy 를 넣어 Pod 생성**
 
 ```bash
-kubectl -n io run trader --image=nginx:1.27-alpine --dry-run=client -o yaml > /tmp/b10.yaml
+kubectl -n io run trader --image=nginx:1.30-alpine --dry-run=client -o yaml > /tmp/b10.yaml
 ```
 
 컨테이너 이름을 `app` 으로 바꾸고 resources 와 `resizePolicy` 를 넣습니다.
@@ -54,7 +54,7 @@ metadata:
 spec:
   containers:
   - name: app
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     resizePolicy:
     - resourceName: cpu
       restartPolicy: NotRequired        # 기본값이지만 명시

@@ -16,7 +16,7 @@ rm -rf /opt/course/c01
 # 2) 빌드 컨텍스트: LABEL 이 없는 Dockerfile 과 8080 에서 고정 응답을 주는 nginx 설정
 mkdir -p /opt/course/c01/build
 cat > /opt/course/c01/build/Dockerfile <<'EOF'
-FROM docker.io/library/nginx:1.27-alpine
+FROM docker.io/library/nginx:1.30-alpine
 COPY default.conf /etc/nginx/conf.d/default.conf
 EXPOSE 8080
 EOF

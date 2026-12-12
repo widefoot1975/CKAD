@@ -37,7 +37,7 @@ defaults.
 
 1. Create a LimitRange named `quartz-defaults` in namespace `quartz` for type `Container` with
    default requests `cpu: 100m`, `memory: 64Mi` and default limits `cpu: 250m`, `memory: 128Mi`.
-2. Create a pod named `plain` in namespace `quartz` with image `nginx:1.27-alpine` and **no**
+2. Create a pod named `plain` in namespace `quartz` with image `nginx:1.30-alpine` and **no**
    `resources` section.
 3. Write the `resources` of pod `plain`'s container, as stored by the API server, in JSON to
    `/opt/course/e11/resources.json`.

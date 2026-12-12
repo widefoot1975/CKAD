@@ -25,7 +25,7 @@ metadata:
 spec:
   containers:
   - name: web
-    image: nginx:1.27-alpnie
+    image: nginx:1.30-alpnie
 ---
 apiVersion: v1
 kind: Pod
@@ -37,7 +37,7 @@ metadata:
 spec:
   containers:
   - name: app
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "echo payments up; while true; do sleep 3600; done"]
     env:
     - name: DB_PASSWORD
@@ -56,7 +56,7 @@ metadata:
 spec:
   containers:
   - name: app
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "slep 3600"]
 YAML
 

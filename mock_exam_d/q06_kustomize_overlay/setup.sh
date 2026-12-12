@@ -10,7 +10,7 @@ rm -rf /opt/course/d06
 # 1) namespace (오버레이가 이 namespace 로 배포한다)
 kubectl create ns sparrow
 
-# 2) base: Deployment web + Service web (이미지 nginx:1.27, replicas 1)
+# 2) base: Deployment web + Service web (이미지 nginx:1.30, replicas 1)
 mkdir -p /opt/course/d06/base /opt/course/d06/overlays/prod
 cat <<'YAML' > /opt/course/d06/base/deployment.yaml
 apiVersion: apps/v1
@@ -31,7 +31,7 @@ spec:
     spec:
       containers:
       - name: web
-        image: nginx:1.27
+        image: nginx:1.30
         ports:
         - containerPort: 80
 YAML

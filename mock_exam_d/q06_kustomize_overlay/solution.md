@@ -11,10 +11,10 @@
 > edit any file in `base/`.
 >
 > 1. Make every resource name of the overlay start with the prefix `prod-`.
-> 2. Change the tag of image `nginx` to `1.27-alpine` using the `images` field.
+> 2. Change the tag of image `nginx` to `1.30-alpine` using the `images` field.
 > 3. Set the replica count of the Deployment to `3` using the `replicas` field.
 > 4. Apply the overlay with `kubectl apply -k` so that Deployment `prod-web` runs 3 ready Pods with
->    image `nginx:1.27-alpine` in namespace `sparrow`.
+>    image `nginx:1.30-alpine` in namespace `sparrow`.
 
 **해석**
 
@@ -22,10 +22,10 @@
 네임스페이스에 배포해야 한다. 오버레이의 `kustomization.yaml` 만 고치고 `base/` 의 파일은 고치지 않는다.
 
 1. 오버레이의 모든 리소스 이름이 접두사 `prod-` 로 시작하게 한다.
-2. `images` 필드로 이미지 `nginx` 의 태그를 `1.27-alpine` 으로 바꾼다.
+2. `images` 필드로 이미지 `nginx` 의 태그를 `1.30-alpine` 으로 바꾼다.
 3. `replicas` 필드로 Deployment 의 레플리카 수를 `3` 으로 정한다.
 4. `kubectl apply -k` 로 오버레이를 적용해, `sparrow` 네임스페이스의 Deployment `prod-web` 이 이미지
-   `nginx:1.27-alpine` 의 Ready 파드 3개로 돌게 한다.
+   `nginx:1.30-alpine` 의 Ready 파드 3개로 돌게 한다.
 
 ## 모범 풀이
 
@@ -47,7 +47,7 @@ resources:
 - ../../base
 images:
 - name: nginx              # 매니페스트에 적힌 이미지 이름 (태그 제외)
-  newTag: 1.27-alpine
+  newTag: 1.30-alpine
 replicas:
 - name: web                # base 의 원래 이름
   count: 3
@@ -64,7 +64,7 @@ kustomize CLI 가 있으면 같은 내용을 명령으로도 넣을 수 있습�
 ```bash
 cd /opt/course/d06/overlays/prod
 kustomize edit set nameprefix prod-
-kustomize edit set image nginx=nginx:1.27-alpine
+kustomize edit set image nginx=nginx:1.30-alpine
 kustomize edit set replicas web=3
 ```
 
@@ -85,8 +85,8 @@ kubectl -n sparrow rollout status deploy prod-web
 
 ```mermaid
 flowchart LR
-    B["base/<br/>Deployment web · replicas 1<br/>image nginx:1.27<br/>Service web"] --> O["overlays/prod/kustomization.yaml<br/>namespace: sparrow<br/>namePrefix: prod-<br/>images: nginx → 1.27-alpine<br/>replicas: web → 3"]
-    O --> R["렌더링 결과<br/>sparrow/Deployment prod-web · replicas 3<br/>image nginx:1.27-alpine<br/>sparrow/Service prod-web"]
+    B["base/<br/>Deployment web · replicas 1<br/>image nginx:1.30<br/>Service web"] --> O["overlays/prod/kustomization.yaml<br/>namespace: sparrow<br/>namePrefix: prod-<br/>images: nginx → 1.30-alpine<br/>replicas: web → 3"]
+    O --> R["렌더링 결과<br/>sparrow/Deployment prod-web · replicas 3<br/>image nginx:1.30-alpine<br/>sparrow/Service prod-web"]
     R -->|"kubectl apply -k"| C["클러스터"]
 ```
 
@@ -101,16 +101,16 @@ kubectl -n sparrow get deploy,svc
 # deployment.apps/prod-web   3/3   3   3
 # service/prod-web           ClusterIP ...   80/TCP
 kubectl -n sparrow get deploy prod-web -o jsonpath='{.spec.replicas} {.spec.template.spec.containers[0].image}{"\n"}'
-# 3 nginx:1.27-alpine
+# 3 nginx:1.30-alpine
 kubectl -n sparrow get deploy web                    # NotFound — 접두사 없는 web 은 없어야 한다
-grep -n 'nginx:1.27$' /opt/course/d06/base/deployment.yaml   # base 는 그대로
+grep -n 'nginx:1.30$' /opt/course/d06/base/deployment.yaml   # base 는 그대로
 ```
 
 ## 오답 원인 / 배운 점
 
 - **왜 틀렸나**:
 - **기억할 것**: 오버레이 = `resources: [../../base]` + `namePrefix`/`images`/`replicas`, 적용은 `kubectl apply -k <디렉터리>`.
-- **헷갈리는 지점**: `images[].name` 에 태그까지 적으면(`nginx:1.27`) 매칭되지 않아 아무것도 바뀌지 않습니다. Kustomize v5 에서 `commonLabels` 는 `labels:`, `patchesStrategicMerge` 는 `patches:` 로 바뀌었으니 새로 쓸 때는 새 필드를 씁니다.
+- **헷갈리는 지점**: `images[].name` 에 태그까지 적으면(`nginx:1.30`) 매칭되지 않아 아무것도 바뀌지 않습니다. Kustomize v5 에서 `commonLabels` 는 `labels:`, `patchesStrategicMerge` 는 `patches:` 로 바뀌었으니 새로 쓸 때는 새 필드를 씁니다.
 
 ## 참고 문서
 

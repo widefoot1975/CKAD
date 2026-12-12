@@ -111,7 +111,7 @@ spec:
           restartPolicy: OnFailure
           containers:
           - name: cleanup
-            image: busybox:1.36
+            image: busybox:1.37
             command: ["sh", "-c", "echo cleanup"]
 ---
 apiVersion: policy/v1

@@ -39,7 +39,7 @@ API.
 
 1. Create ServiceAccount `reporter` in namespace `ganymede` that does not automatically mount API
    credentials into Pods.
-2. Create Pod `reporter` in `ganymede` with image `busybox:1.36`, command `sleep 3600`, using
+2. Create Pod `reporter` in `ganymede` with image `busybox:1.37`, command `sleep 3600`, using
    ServiceAccount `reporter`. Mount a projected ServiceAccount token with audience
    `vault.b11.example` and a lifetime of `3600` seconds as file `token` in a read-only volume at
    `/var/run/secrets/vault`. Nothing may be mounted at

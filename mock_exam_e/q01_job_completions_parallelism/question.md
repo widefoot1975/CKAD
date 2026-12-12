@@ -29,14 +29,14 @@ bash cleanup.sh    # 실습 후 정리
 ```
 
 설정 직후 namespace `ruby` 는 비어 있고(Job 없음) `/opt/course/e01/` 디렉터리만 만들어져 있다.
-이미지 `busybox:1.36` 을 받을 수 있어야 한다.
+이미지 `busybox:1.37` 을 받을 수 있어야 한다.
 
 ## Task
 
 A batch step must process six work items, two at a time, and the team wants every pod's output
 kept in one file.
 
-1. In namespace `ruby`, create a Job named `batch-counter` using image `busybox:1.36` that runs
+1. In namespace `ruby`, create a Job named `batch-counter` using image `busybox:1.37` that runs
    `sh -c 'echo "item done by $(hostname)"; sleep 5'`.
 2. The Job must need `6` successful completions, run at most `2` pods at the same time, and give
    up after `3` retries (`backoffLimit`).

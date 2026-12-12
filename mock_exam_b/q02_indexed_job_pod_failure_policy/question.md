@@ -38,7 +38,7 @@ shard. The script picks its shard from the environment variable `JOB_COMPLETION_
 with code `3` for a corrupt shard and code `42` when its input is missing (a configuration error).
 
 1. Create a Job `shard-worker` in namespace `mercury` with a single container named `worker`,
-   image `busybox:1.36`, command `sh /data/worker.sh`, and ConfigMap `shard-data` mounted at `/data`.
+   image `busybox:1.37`, command `sh /data/worker.sh`, and ConfigMap `shard-data` mounted at `/data`.
 2. The Job must run 5 shards, numbered 0 to 4, so that each pod receives its shard number in
    `JOB_COMPLETION_INDEX`, with at most 2 pods running at the same time.
 3. Each shard may be retried at most once, counted per shard and not for the Job as a whole.

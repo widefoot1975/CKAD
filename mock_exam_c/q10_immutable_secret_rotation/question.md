@@ -39,7 +39,7 @@ rotated without giving up immutability.
    its name and must still be immutable.
 2. The running Pods of Deployment `client` must use the new value in their environment variable
    `API_TOKEN`. Do not edit the Deployment's manifest.
-3. Create Pod `auditor` in `spruce` with image `busybox:1.36` running `sleep 3600` that exposes only
+3. Create Pod `auditor` in `spruce` with image `busybox:1.37` running `sleep 3600` that exposes only
    the key `token` of Secret `api-token`, as the environment variable `AUDIT_KEY`.
 4. Write the value of `API_TOKEN` as seen inside one `client` Pod to `/opt/course/c10/client.txt`
    and the value of `AUDIT_KEY` inside `auditor` to `/opt/course/c10/auditor.txt`.

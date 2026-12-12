@@ -12,7 +12,7 @@
 > 1. Create a ConfigMap named `swallow-config` in namespace `swallow` with two keys: key
 >    `app.properties` taken from the file `/opt/course/d10/app.properties`, and key `LOG_LEVEL` with
 >    the literal value `debug`.
-> 2. Create a Pod named `swallow-app` (image `busybox:1.36`, command `sleep 3600`) that mounts the
+> 2. Create a Pod named `swallow-app` (image `busybox:1.37`, command `sleep 3600`) that mounts the
 >    ConfigMap as a volume at `/etc/swallow`, so the file `/etc/swallow/app.properties` exists.
 > 3. In the same Pod, set the environment variable `LOG_LEVEL` from key `LOG_LEVEL` of the
 >    ConfigMap.
@@ -24,7 +24,7 @@
 1. `swallow` 네임스페이스에 키가 두 개인 ConfigMap `swallow-config` 를 만든다. 키 `app.properties` 는 파일
    `/opt/course/d10/app.properties` 에서 가져오고, 키 `LOG_LEVEL` 은 리터럴 값 `debug` 로 한다.
 2. ConfigMap 을 볼륨으로 `/etc/swallow` 에 마운트해 `/etc/swallow/app.properties` 파일이 보이는 Pod
-   `swallow-app`(이미지 `busybox:1.36`, 명령 `sleep 3600`)을 만든다.
+   `swallow-app`(이미지 `busybox:1.37`, 명령 `sleep 3600`)을 만든다.
 3. 같은 파드에서 환경 변수 `LOG_LEVEL` 을 ConfigMap 의 키 `LOG_LEVEL` 에서 가져온다.
 
 ## 모범 풀이
@@ -45,7 +45,7 @@ kubectl -n swallow describe cm swallow-config     # Data: app.properties, LOG_LE
 
 ```bash
 export do="--dry-run=client -o yaml"
-kubectl -n swallow run swallow-app --image=busybox:1.36 $do -- sleep 3600 > pod.yaml
+kubectl -n swallow run swallow-app --image=busybox:1.37 $do -- sleep 3600 > pod.yaml
 ```
 
 `run ... -- sleep 3600` 은 `args` 로 들어갑니다. busybox 이미지에는 ENTRYPOINT 가 없어서 `args` 가 그대로 실행 명령이
@@ -64,7 +64,7 @@ spec:
       name: swallow-config
   containers:
   - name: swallow-app
-    image: busybox:1.36
+    image: busybox:1.37
     args: ["sleep", "3600"]
     env:
     - name: LOG_LEVEL

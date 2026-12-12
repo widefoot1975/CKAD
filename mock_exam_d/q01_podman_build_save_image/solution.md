@@ -33,7 +33,7 @@
 **1) 빌드**
 
 ```bash
-cat /opt/course/d01/app/Dockerfile        # FROM docker.io/library/nginx:1.27-alpine ... COPY index.html ...
+cat /opt/course/d01/app/Dockerfile        # FROM docker.io/library/nginx:1.30-alpine ... COPY index.html ...
 podman build -t robin-web:v1 /opt/course/d01/app
 podman images robin-web
 # REPOSITORY           TAG   IMAGE ID      CREATED        SIZE

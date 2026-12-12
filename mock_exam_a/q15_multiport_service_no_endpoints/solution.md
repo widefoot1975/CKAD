@@ -19,7 +19,7 @@
 > 4. Confirm with the EndpointSlice of the Service that it lists 2 ready endpoints with both
 >    ports. Save that EndpointSlice output (`kubectl get endpointslice ...`) to
 >    `/opt/course/a15/endpointslice.txt`.
-> 5. From a Pod with image `curlimages/curl:8.10.1` in namespace `omicron`, request
+> 5. From a Pod with image `curlimages/curl:8.24.0` in namespace `omicron`, request
 >    `http://metrics-app/` and `http://metrics-app:9090/metrics` and write the two HTTP status
 >    codes to `/opt/course/a15/curl.txt` as `web=<code>` and `metrics=<code>` on separate lines.
 
@@ -34,7 +34,7 @@
 3. readiness probe 는 계속 HTTP 컨테이너 포트의 `/readyz` 를 검사하되, 그 포트를 **이름**으로 가리켜야 한다.
 4. Service 의 EndpointSlice 에 두 포트를 가진 Ready 엔드포인트 2개가 있는지 확인한다. 그 EndpointSlice 출력
    (`kubectl get endpointslice ...`)을 `/opt/course/a15/endpointslice.txt` 에 저장한다.
-5. `omicron` 의 `curlimages/curl:8.10.1` 이미지 Pod 에서 `http://metrics-app/` 와 `http://metrics-app:9090/metrics` 를 요청하고,
+5. `omicron` 의 `curlimages/curl:8.24.0` 이미지 Pod 에서 `http://metrics-app/` 와 `http://metrics-app:9090/metrics` 를 요청하고,
    두 HTTP 상태 코드를 `web=<코드>`, `metrics=<코드>` 두 줄로 `/opt/course/a15/curl.txt` 에 쓴다.
 
 ## 모범 풀이
@@ -99,7 +99,7 @@ EndpointSlice 의 PORTS 열에는 Service 포트(80, 9090)가 아니라 **이름
 **5) 클라이언트 Pod 에서 두 포트 요청**
 
 ```bash
-k -n omicron run curl-a15 --image=curlimages/curl:8.10.1 --restart=Never --command -- sleep 3600
+k -n omicron run curl-a15 --image=curlimages/curl:8.24.0 --restart=Never --command -- sleep 3600
 k -n omicron wait --for=condition=Ready pod/curl-a15
 {
   echo "web=$(k -n omicron exec curl-a15 -- curl -s -o /dev/null -w '%{http_code}' http://metrics-app/)"

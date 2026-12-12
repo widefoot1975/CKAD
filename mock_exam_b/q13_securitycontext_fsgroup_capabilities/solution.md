@@ -9,7 +9,7 @@
 > A small web server must run in namespace `phobos` without root privileges and still serve on port
 > `80`. Files it writes to its data volume must be group-owned by the shared group `2000`.
 >
-> 1. Create Pod `edge` in `phobos` with one container `web`, image `busybox:1.36`, and the command
+> 1. Create Pod `edge` in `phobos` with one container `web`, image `busybox:1.37`, and the command
 >    `sh -c 'echo hello-b13 > /data/index.html && exec httpd -f -p 80 -h /data'`. Mount an `emptyDir`
 >    volume named `data` at `/data`.
 > 2. All processes in the Pod run as UID `1000` and primary GID `3000`, volumes are owned by group
@@ -28,7 +28,7 @@
 작은 웹 서버를 `phobos` 네임스페이스에서 root 권한 없이 실행하면서도 포트 `80` 으로 서비스해야 한다. 데이터
 볼륨에 쓰는 파일은 공유 그룹 `2000` 소유여야 한다.
 
-1. `phobos` 에 Pod `edge` 를 만든다. 컨테이너는 `web` 하나, 이미지 `busybox:1.36`, 명령
+1. `phobos` 에 Pod `edge` 를 만든다. 컨테이너는 `web` 하나, 이미지 `busybox:1.37`, 명령
    `sh -c 'echo hello-b13 > /data/index.html && exec httpd -f -p 80 -h /data'`. `data` 라는 `emptyDir` 볼륨을
    `/data` 에 마운트한다.
 2. Pod 의 모든 프로세스는 UID `1000`, 기본 GID `3000` 으로 실행되고, 볼륨은 그룹 `2000` 소유이며, Pod 는 root 로는
@@ -66,7 +66,7 @@ spec:
       type: RuntimeDefault      # restricted 필수
   containers:
   - name: web
-    image: busybox:1.36
+    image: busybox:1.37
     command: ["sh", "-c", "echo hello-b13 > /data/index.html && exec httpd -f -p 80 -h /data"]
     ports:
     - containerPort: 80

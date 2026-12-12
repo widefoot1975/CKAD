@@ -39,7 +39,7 @@ JSON.
 
 1. Recreate Pod `legacy-app` (keep container `app` unchanged) with an adapter container named
    `adapter` that is a native sidecar: an entry under `initContainers` that keeps running for the
-   whole life of the Pod. Use image `busybox:1.36` and mount the existing log volume at
+   whole life of the Pod. Use image `busybox:1.37` and mount the existing log volume at
    `/var/log/legacy`.
 2. The adapter must print every line of `app.log`, starting from the first line of the file, to its
    stdout as `{"time":"<time>","level":"<LEVEL>","msg":"<message>"}`.

@@ -35,7 +35,7 @@ local-path provisioner 는 다른 문제에서도 쓰므로 정리할 때 지우
 
 A rendering job needs a small, fast cache and a larger scratch area. Neither may outlive the Pod.
 
-1. Create a Pod `render` in namespace `venus` with one container `app`, image `busybox:1.36`,
+1. Create a Pod `render` in namespace `venus` with one container `app`, image `busybox:1.37`,
    memory request `64Mi` and memory limit `256Mi`, and the command
    `sh -c 'echo warm > /cache/state; dd if=/dev/zero of=/scratch/blob bs=1M count=50; sleep 3600'`.
 2. Mount at `/cache` a volume named `cache` that is backed by RAM and limited to `64Mi`.

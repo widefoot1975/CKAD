@@ -36,7 +36,7 @@
 ```bash
 cd /opt/course/f01/build
 cat Dockerfile
-# FROM docker.io/library/busybox:1.36
+# FROM docker.io/library/busybox:1.37
 # ENV APP_COLOR=blue
 # WORKDIR /app
 # COPY greet.sh /app/greet.sh

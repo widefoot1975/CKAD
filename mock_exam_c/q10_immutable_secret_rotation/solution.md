@@ -13,7 +13,7 @@
 >    its name and must still be immutable.
 > 2. The running Pods of Deployment `client` must use the new value in their environment variable
 >    `API_TOKEN`. Do not edit the Deployment's manifest.
-> 3. Create Pod `auditor` in `spruce` with image `busybox:1.36` running `sleep 3600` that exposes only
+> 3. Create Pod `auditor` in `spruce` with image `busybox:1.37` running `sleep 3600` that exposes only
 >    the key `token` of Secret `api-token`, as the environment variable `AUDIT_KEY`.
 > 4. Write the value of `API_TOKEN` as seen inside one `client` Pod to `/opt/course/c10/client.txt`
 >    and the value of `AUDIT_KEY` inside `auditor` to `/opt/course/c10/auditor.txt`.
@@ -27,7 +27,7 @@ namespace `spruce` 의 Secret `api-token` 은 immutable 로 표시되어 있다.
    한다.
 2. Deployment `client` 의 실행 중인 파드가 환경 변수 `API_TOKEN` 에서 새 값을 써야 한다. Deployment 매니페스트는
    편집하지 않는다.
-3. `spruce` 에 이미지 `busybox:1.36`, `sleep 3600` 을 실행하는 Pod `auditor` 를 만든다. Secret `api-token` 의 키
+3. `spruce` 에 이미지 `busybox:1.37`, `sleep 3600` 을 실행하는 Pod `auditor` 를 만든다. Secret `api-token` 의 키
    `token` 만 환경 변수 `AUDIT_KEY` 로 노출한다.
 4. `client` 파드 하나 안에서 본 `API_TOKEN` 값을 `/opt/course/c10/client.txt` 에, `auditor` 안의 `AUDIT_KEY` 값을
    `/opt/course/c10/auditor.txt` 에 쓴다.
@@ -69,7 +69,7 @@ kubectl -n spruce rollout status deploy client
 **3) 다른 이름의 env 로 키 하나만**
 
 ```bash
-kubectl -n spruce run auditor --image=busybox:1.36 --dry-run=client -o yaml -- sleep 3600 > /tmp/auditor.yaml
+kubectl -n spruce run auditor --image=busybox:1.37 --dry-run=client -o yaml -- sleep 3600 > /tmp/auditor.yaml
 ```
 
 ```yaml
@@ -81,7 +81,7 @@ metadata:
 spec:
   containers:
   - name: auditor
-    image: busybox:1.36
+    image: busybox:1.37
     args: ["sleep", "3600"]
     env:
     - name: AUDIT_KEY                 # env 이름은 자유

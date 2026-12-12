@@ -12,7 +12,7 @@
 >
 > 1. Recreate Pod `legacy-app` (keep container `app` unchanged) with an adapter container named
 >    `adapter` that is a native sidecar: an entry under `initContainers` that keeps running for the
->    whole life of the Pod. Use image `busybox:1.36` and mount the existing log volume at
+>    whole life of the Pod. Use image `busybox:1.37` and mount the existing log volume at
 >    `/var/log/legacy`.
 > 2. The adapter must print every line of `app.log`, starting from the first line of the file, to its
 >    stdout as `{"time":"<time>","level":"<LEVEL>","msg":"<message>"}`.
@@ -29,7 +29,7 @@ namespace `maple` 의 Pod `legacy-app` 은 로그를 `/var/log/legacy/app.log` �
 
 1. Pod `legacy-app` 을 다시 만든다(컨테이너 `app` 은 그대로). 이름이 `adapter` 인 어댑터 컨테이너를 네이티브
    사이드카로 넣는다. 즉 `initContainers` 아래에 있으면서 Pod 수명 내내 계속 도는 항목이다. 이미지는
-   `busybox:1.36`, 기존 로그 볼륨을 `/var/log/legacy` 에 마운트한다.
+   `busybox:1.37`, 기존 로그 볼륨을 `/var/log/legacy` 에 마운트한다.
 2. 어댑터는 `app.log` 의 모든 줄을 파일의 첫 줄부터 stdout 에
    `{"time":"<time>","level":"<LEVEL>","msg":"<message>"}` 형식으로 출력해야 한다.
 3. 어댑터에 `test -e /var/log/legacy/app.log` 를 `2` 초마다 실행하는 `startupProbe` 를 준다. 컨테이너 `app` 은
@@ -51,7 +51,7 @@ vi /tmp/c03.yaml      # spec 아래에 initContainers 추가
 spec:
   initContainers:
   - name: adapter
-    image: busybox:1.36
+    image: busybox:1.37
     restartPolicy: Always            # 이 한 줄이 "네이티브 사이드카"를 만든다
     command:
     - sh

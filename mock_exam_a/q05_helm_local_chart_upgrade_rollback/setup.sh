@@ -21,14 +21,14 @@ name: inventory
 description: Inventory web front end (CKAD mock a05)
 type: application
 version: 0.3.0
-appVersion: "1.27"
+appVersion: "1.30"
 YAML
 
 cat > /opt/course/a05/chart/values.yaml <<'YAML'
 replicaCount: 1
 image:
   repository: nginx
-  tag: 1.27-alpine
+  tag: 1.30-alpine
 podLabels: {}
 service:
   port: 80

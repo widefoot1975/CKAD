@@ -23,7 +23,7 @@ metadata:
 spec:
   containers:
   - name: app
-    image: busybox:1.36
+    image: busybox:1.37
     command:
     - sh
     - -c
@@ -35,7 +35,7 @@ spec:
         sleep 2
       done
   - name: audit
-    image: busybox:1.36
+    image: busybox:1.37
     command:
     - sh
     - -c

@@ -35,7 +35,7 @@ bash cleanup.sh    # 실습 후 정리
 Pod `gateway` in namespace `kappa` must read its configuration and one credential from a single
 directory, and its database password from an environment variable.
 
-1. Create Pod `gateway` in namespace `kappa` with image `busybox:1.36` and command
+1. Create Pod `gateway` in namespace `kappa` with image `busybox:1.37` and command
    `sleep 86400`.
 2. Mount one **projected** volume named `bundle` read-only at `/etc/gateway` that contains
    exactly these files and nothing else:
